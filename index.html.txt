@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fueling Your Smile Every Day 💕 | For Prithila</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand, Pacifico for cute English & Hind Siliguri, Noto Sans Bengali for crisp Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'eng-title': ['Quicksand', 'sans-serif'],
+                        'script': ['Pacifico', 'cursive'],
+                        'bangla': ['Hind Siliguri', 'Noto Sans Bengali', 'sans-serif'],
+                    },
+                    colors: {
+                        pookie: {
+                            50: '#fff5f7',
+                            100: '#ffe3ec',
+                            200: '#ffc2d6',
+                            300: '#ff94b8',
+                            400: '#ff5c93',
+                            500: '#f42c72',
+                            cream: '#fffaf5',
+                            lavender: '#f3e8ff',
+                            mint: '#e6f7f0',
+                            peach: '#ffedd5'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-10px) rotate(2deg)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: 0.7, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.08)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #fffaf5 45%, #f8f0ff 100%);
+            color: #4a3540;
+            overflow-x: hidden;
+        }
+
+        /* Custom subtle pookie polka dot pattern */
+        .bg-pookie-dots {
+            background-image: radial-gradient(#ffc2d6 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+        }
+
+        /* Soft glowing card shadow */
+        .pookie-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 2px solid #ffe3ec;
+            box-shadow: 0 10px 25px -5px rgba(255, 148, 184, 0.16), 0 4px 10px -2px rgba(255, 194, 214, 0.12);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .pookie-card:hover {
+            transform: translateY(-4px);
+            border-color: #ff94b8;
+            box-shadow: 0 15px 30px -5px rgba(255, 92, 147, 0.2);
+        }
+
+        /* Polaroid frame styling for the couple photo */
+        .polaroid-frame {
+            background: #ffffff;
+            padding: 10px 10px 16px 10px;
+            border-radius: 22px;
+            border: 2px solid #ffc2d6;
+            box-shadow: 0 12px 28px rgba(244, 44, 114, 0.15);
+            transform: rotate(2deg);
+            transition: transform 0.35s ease;
+        }
+
+        .polaroid-frame:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        /* Custom checkbox styling */
+        .meal-check:checked + .meal-box {
+            background: linear-gradient(135deg, #ff94b8, #ff5c93);
+            border-color: #ff5c93;
+            color: white;
+        }
+
+        .meal-completed {
+            background: rgba(255, 240, 245, 0.75) !important;
+            border-color: #ff94b8 !important;
+        }
+
+        /* Water glass animation */
+        .water-glass {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .water-glass:active {
+            transform: scale(0.9);
+        }
+
+        /* Floating hearts background */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.4;
+            }
+            85% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.1) rotate(25deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-pookie-dots min-h-screen relative selection:bg-pookie-200 selection:text-pookie-500">
+
+    <!-- Floating Decorative Hearts Container -->
+    <div id="hearts-container" aria-hidden="true"></div>
+
+    <!-- Toast Notification Box (Replaces alert) -->
+    <div id="pookie-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-white/95 backdrop-blur-md border-2 border-pookie-300 text-pookie-500 px-5 py-3 rounded-2xl shadow-lg flex items-center gap-3 font-medium">
+            <span class="text-xl">🎀</span>
+            <span id="toast-message">দারুণ করছো পৃথিলা! 💕</span>
+        </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 relative z-10">
+
+        <!-- Top Cute Dedication Pill -->
+        <div class="flex justify-center sm:justify-start mb-4">
+            <div class="inline-flex items-center gap-2 bg-white/90 border border-pookie-200 px-4 py-1.5 rounded-full shadow-sm text-sm font-semibold text-pookie-500">
+                <span class="animate-pulse-soft">🌸</span>
+                <span>For My Dearest Wifey</span>
+                <span>💕</span>
+            </div>
+        </div>
+
+        <!-- HERO SECTION: Left Heading + Right Cute Couple Photo -->
+        <header class="pookie-card rounded-3xl p-6 sm:p-8 lg:p-10 mb-10 relative overflow-hidden">
+            <!-- Soft decorative background blobs -->
+            <div class="absolute -top-12 -left-12 w-40 h-40 bg-pookie-100 rounded-full blur-2xl opacity-70 pointer-events-none"></div>
+            <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-pookie-lavender rounded-full blur-2xl opacity-70 pointer-events-none"></div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
+                
+                <!-- Left Side: Title, Smaller Bengali Subtitle & Love Note -->
+                <div class="flex-1 text-center md:text-left">
+                    <div class="inline-block bg-pookie-100 text-pookie-500 text-xs sm:text-sm font-bold px-3 py-1 rounded-full mb-3 tracking-wide">
+                        ✨ Because Your Health Means Everything to Me ✨
+                    </div>
+
+                    <h1 class="font-eng-title text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#3d2633] leading-tight tracking-tight">
+                        Fueling Your Smile <span class="text-pookie-500">Every Day</span>
+                    </h1>
+
+                    <!-- Requested Bengali Subtitle (Slightly smaller, sweet & legible) -->
+                    <p class="font-bangla text-base sm:text-lg md:text-[19px] font-medium text-pookie-500/90 mt-2 mb-4">
+                        (প্রতিদিন তোমার হাসি অটুট রাখার ছোট্ট প্রয়াস)
+                    </p>
+
+                    <p class="text-sm sm:text-base text-[#664b59] leading-relaxed max-w-xl mx-auto md:mx-0 bg-pookie-50/80 border border-pookie-100 rounded-2xl p-4">
+                        প্রিয় <span class="font-bold text-pookie-500">পৃথিলা</span> 🌷, তুমি সুস্থ আর হাসিখুশি থাকলেই আমার পুরো দিন সুন্দর হয়ে যায়। তোমার প্রতিদিনের খাবারে সঠিক প্রোটিন ও পুষ্টি নিশ্চিত করতে এই ছোট্ট রুটিনটি সাজানো হয়েছে। নিজের যত্ন নিও সবসময়! 💖
+                    </p>
+
+                    <!-- Quick Interactive Progress Pill -->
+                    <div class="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <div class="bg-white border border-pookie-200 rounded-2xl px-4 py-2 flex items-center gap-2.5 shadow-sm">
+                            <span class="text-lg">🥗</span>
+                            <div class="text-left">
+                                <div class="text-[11px] text-gray-400 font-semibold uppercase">আজকের রুটিন সম্পন্ন</div>
+                                <div class="text-sm font-bold text-pookie-500"><span id="completed-meals-count">0</span> / 7 বেলা</div>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-pookie-200 rounded-2xl px-4 py-2 flex items-center gap-2.5 shadow-sm">
+                            <span class="text-lg">💧</span>
+                            <div class="text-left">
+                                <div class="text-[11px] text-gray-400 font-semibold uppercase">পানি পান (লক্ষ্য ২.৫–৩ লি.)</div>
+                                <div class="text-sm font-bold text-sky-500"><span id="water-liters-count">0.0</span> লিটার</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Cute Moderately-Sized Couple Photo -->
+                <div class="flex-shrink-0 flex flex-col items-center">
+                    <div class="polaroid-frame w-44 sm:w-48 md:w-52 relative">
+                        <!-- Cute Top Ribbon Sticker -->
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-pookie-100 border border-pookie-300 text-pookie-500 text-xs px-3 py-0.5 rounded-full shadow-sm font-semibold whitespace-nowrap z-20">
+                            🎀 Us Forever 🎀
+                        </div>
+                        
+                        <div class="w-full h-48 sm:h-52 md:h-56 overflow-hidden rounded-2xl bg-pookie-100 relative">
+                            <img 
+                                src="d57afdde-4e1d-46a1-ac3c-0c5ba08ded3d.jpg" 
+                                alt="Us Together - For Prithila" 
+                                class="w-full h-full object-cover object-center"
+                                onerror="this.onerror=null; this.src='https://placehold.co/300x340/ffe3ec/f42c72?text=For+Prithila+%F0%9F%92%95';"
+                            >
+                        </div>
+
+                        <div class="mt-2.5 text-center">
+                            <p class="font-script text-sm text-pookie-500 tracking-wide">Keep smiling, my love ✨</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- SECTION 1: দৈনন্দিন খাবারে প্রোটিন ও পুষ্টির আনুমানিক হিসাব -->
+        <section class="mb-12">
+            <div class="text-center max-w-2xl mx-auto mb-6">
+                <span class="inline-block bg-pookie-lavender text-purple-600 text-xs font-bold px-3.5 py-1 rounded-full mb-2">
+                    🍓 প্রোটিন গাইড নোটস
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#3d2633]">
+                    দৈনন্দিন খাবারে প্রোটিন ও পুষ্টির আনুমানিক হিসাব
+                </h2>
+                <p class="text-sm sm:text-base text-[#664b59] mt-2.5 leading-relaxed bg-white/80 border border-pookie-200 rounded-2xl p-4 shadow-sm">
+                    প্রতি বেলার খাবারে প্রোটিন রাখলে রক্তে শর্করা ও ইনসুলিনের ওঠানামা নিয়ন্ত্রণে রাখতে সাহায্য করে এবং দীর্ঘক্ষণ পেট ভরা থাকে। নিচে সাধারণ গৃহস্থালি খাবারের আনুমানিক প্রোটিনের পরিমাণ দেওয়া হলো:
+                </p>
+            </div>
+
+            <!-- 9 Protein Food Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                
+                <!-- Card 1 -->
+                <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl flex-shrink-0">
+                            🥚
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#3d2633] text-base leading-snug">
+                                ১টি মাঝারি মুরগির ডিম
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#664b59] mt-1">
+                                (সেদ্ধ বা কম তেলে পোচ/অমলেট)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                            প্রায় ৬ গ্রাম প্রোটিন
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-2xl flex-shrink-0">
+                            🍲
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#3d2633] text-base leading-snug">
+                                ১ বাটি ঘন ডাল
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#664b59] mt-1">
+                                (মসুর, মুগ বা ছোলার ডাল — রান্না করা প্রায় ১ কাপ/১৫০–২০০ গ্রাম)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                            প্রায় ৭–৯ গ্রাম প্রোটিন
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-yellow-50 border border-yellow-200 flex items-center justify-center text-2xl flex-shrink-0">
+                            🫘
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#3d2633] text-base leading-snug">
+                                ১ কাপ সেদ্ধ ছোলা বা মুগ ডাল
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#664b59] mt-1">
+                                উদ্ভিজ্জ প্রোটিন ও ফাইবারের চমৎকার উৎস
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                            প্রায় ১৩–১৫ গ্রাম প্রোটিন
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl flex-shrink-0">
+                            🐟
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#3d2633] text-base leading-snug">
+                                ১ টুকরো মাঝারি মাছ
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#664b59] mt-1">
+                                (রুই, কাতলা, তেলাপিয়া বা পাবদা — রান্না করা প্রায় ৮০–১০০ গ্রাম)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                            প্রায় ১৮–২২ গ্রাম প্রোটিন
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl flex-shrink-0">
+                            🍗
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#3d2633] text-base leading-snug">
+                                ২–৩ টুকরো মুরগির মাংস
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#664b59] mt-1">
+                                (চামড়া ছাড়া, বুকের অংশ হলে বেশি — প্রায় ৮০–১০০ গ্রাম)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                            প্রায় ২২–২৬ গ্রাম প্রোটিন
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center text-2xl flex-shrink-0">
+                            🥣
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#3d2633] text-base leading-snug">
+                                ১ কাপ টক দই
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#664b59] mt-1">
+                                (চিনি ছাড়া, প্রায় ২০০ গ্রাম)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                            প্রায় ৭–৮ গ্রাম প্রোটিন
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl flex-shrink-0">
+                            🫓
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#3d2633] text-base leading-snug">
+                                ২টি লাল আটার রুটি
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#664b59] mt-1">
+                                (পাশাপাশি আঁশ বা ফাইবার দেয়)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                            প্রায় ৬–৭ গ্রাম প্রোটিন
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center text-2xl flex-shrink-0">
+                            🍚
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#3d2633] text-base leading-snug">
+                                ১ কাপ (ছোট বাটির) লাল চালের ভাত
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#664b59] mt-1">
+                                পরিমিত শর্করা ও প্রয়োজনীয় পুষ্টি
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                            প্রায় ৪–৫ গ্রাম প্রোটিন
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl flex-shrink-0">
+                            🥜
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#3d2633] text-base leading-snug">
+                                ১ মুঠো বাদাম বা বীজ
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#664b59] mt-1">
+                                (কাঠবাদাম, চিনাবাদাম, চিয়া সিড বা তিসির বীজ — প্রায় ২০–৩০ গ্রাম)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                            প্রায় ৪–৬ গ্রাম প্রোটিন
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: সাজানো দৈনিক খাবারের রুটিন (বিস্তারিত বিবরণসহ) -->
+        <section class="mb-12">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
+                <div>
+                    <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-3.5 py-1 rounded-full mb-2">
+                        ⏰ ডেইলি রুটিন চেকলিস্ট
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#3d2633]">
+                        সাজানো দৈনিক খাবারের রুটিন <span class="text-lg sm:text-xl font-medium text-pookie-500">(বিস্তারিত বিবরণসহ)</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#664b59] mt-1">
+                        প্রতি বেলা খাওয়া শেষ হলে পাশের ছোট্ট বক্সে টিক (✓) দিয়ে রাখো পুকি! 💕
+                    </p>
+                </div>
+
+                <button onclick="resetMeals()" class="self-start sm:self-auto text-xs font-semibold bg-white hover:bg-pookie-50 text-pookie-500 border border-pookie-200 px-3.5 py-2 rounded-xl transition shadow-sm">
+                    🔄 নতুন দিনের রুটিন রিসেট
+                </button>
+            </div>
+
+            <!-- Timeline Cards Container -->
+            <div class="space-y-5">
+
+                <!-- Meal 1: সকাল ৭:০০ – ৭:৩০ -->
+                <div id="meal-card-1" class="pookie-card rounded-3xl p-5 sm:p-6 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shadow-inner">🌅</span>
+                            <div>
+                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                    সকাল ৭:০০ – ৭:৩০
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
+                                    (ঘুম থেকে ওঠার পর)
+                                </h3>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Checkbox -->
+                        <label class="cursor-pointer flex items-center gap-2 select-none" title="সম্পন্ন হয়েছে">
+                            <input type="checkbox" class="meal-check hidden" onchange="toggleMeal(1, 'সকালের ডিটক্স পানীয়')">
+                            <div class="meal-box w-8 h-8 rounded-xl border-2 border-pookie-300 bg-white flex items-center justify-center text-transparent transition-all shadow-sm">
+                                ✓
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-7 bg-pookie-50/70 border border-pookie-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-pookie-500 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span>🍵</span> কী খাবেন:
+                            </div>
+                            <p class="text-sm sm:text-[15px] text-[#4a3540] leading-relaxed">
+                                ১ গ্লাস কুসুম গরম পানিতে ১ চা চামচ ভেজানো চিয়া সিড বা তিসির বীজ ও সামান্য লেবুর রস; অথবা আগের রাতে ভেজানো ৫–৬টি কাঠবাদাম ও ২টি আখরোট।
+                            </p>
+                        </div>
+
+                        <div class="md:col-span-5 bg-purple-50/60 border border-purple-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span>💡</span> কেন খাবেন:
+                            </div>
+                            <p class="text-sm text-[#57415e] leading-relaxed">
+                                সকালে হাইড্রেশন শুরু হয়, অন্ত্রের গতি ঠিক থাকে এবং স্বাস্থ্যকর ফ্যাট ও সামান্য প্রোটিন <span class="font-bold text-purple-700">(~২–৩ গ্রাম)</span> দিনের শুরুতে বাড়তি ভারী খাবারের চাপ কমায়।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meal 2: সকাল ৮:৩০ – ৯:০০ -->
+                <div id="meal-card-2" class="pookie-card rounded-3xl p-5 sm:p-6 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl shadow-inner">🍳</span>
+                            <div>
+                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                    সকাল ৮:৩০ – ৯:০০
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
+                                    (সকালের নাশতা)
+                                </h3>
+                            </div>
+                        </div>
+
+                        <label class="cursor-pointer flex items-center gap-2 select-none" title="সম্পন্ন হয়েছে">
+                            <input type="checkbox" class="meal-check hidden" onchange="toggleMeal(2, 'সকালের নাশতা')">
+                            <div class="meal-box w-8 h-8 rounded-xl border-2 border-pookie-300 bg-white flex items-center justify-center text-transparent transition-all shadow-sm">
+                                ✓
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-7 bg-pookie-50/70 border border-pookie-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-pookie-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                <span>🥪</span> কী খাবেন (যেকোনো ১টি অপশন):
+                            </div>
+                            <ul class="space-y-2.5 text-sm sm:text-[15px] text-[#4a3540]">
+                                <li class="bg-white/90 p-2.5 rounded-xl border border-pookie-100">
+                                    <span class="font-bold text-pookie-500">অপশন ১:</span> ২টি লাল আটার রুটি + ১টি সেদ্ধ বা কম তেলে ভাজা ডিম + ১ বাটি কম তেলে সবজি ভাজি। 
+                                    <span class="inline-block mt-1 sm:mt-0 bg-pookie-100 text-pookie-500 text-xs font-bold px-2 py-0.5 rounded-full">(আনুমানিক প্রোটিন: ~১৫–১৮ গ্রাম)</span>
+                                </li>
+                                <li class="bg-white/90 p-2.5 rounded-xl border border-pookie-100">
+                                    <span class="font-bold text-pookie-500">অপশন ২:</span> ১ বাটি চিনি ছাড়া ওটস (পানি বা অল্প দুধে রান্না) + ৫–৬টি বাদাম + অর্ধেকটা পেয়ারা বা আপেল কুচি + ১টি সেদ্ধ ডিম। 
+                                    <span class="inline-block mt-1 sm:mt-0 bg-pookie-100 text-pookie-500 text-xs font-bold px-2 py-0.5 rounded-full">(আনুমানিক প্রোটিন: ~১৬–২০ গ্রাম)</span>
+                                </li>
+                                <li class="bg-white/90 p-2.5 rounded-xl border border-pookie-100">
+                                    <span class="font-bold text-pookie-500">অপশন ৩:</span> ১ কাপ সেদ্ধ ছোলা/মুগ ডালের চাট (শসা, টমেটো, পেঁয়াজ, কাঁচামরিচ, লেবু) + ১টি ডিম। 
+                                    <span class="inline-block mt-1 sm:mt-0 bg-pookie-100 text-pookie-500 text-xs font-bold px-2 py-0.5 rounded-full">(আনুমানিক প্রোটিন: ~১৯–২১ গ্রাম)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="md:col-span-5 bg-purple-50/60 border border-purple-100 rounded-2xl p-4 flex flex-col justify-center">
+                            <div class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span>💡</span> কেন খাবেন:
+                            </div>
+                            <p class="text-sm text-[#57415e] leading-relaxed">
+                                সকালের নাশতায় প্রোটিন ও ফাইবার থাকলে সকালের দিকে হঠাৎ মিষ্টি বা ভাজাপোড়া খাওয়ার প্রবণতা কমে।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meal 3: সকাল ১১:০০ – ১১:৩০ -->
+                <div id="meal-card-3" class="pookie-card rounded-3xl p-5 sm:p-6 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shadow-inner">🍏</span>
+                            <div>
+                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                    সকাল ১১:০০ – ১১:৩০
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
+                                    (মাঝ-সকালের নাস্তা)
+                                </h3>
+                            </div>
+                        </div>
+
+                        <label class="cursor-pointer flex items-center gap-2 select-none" title="সম্পন্ন হয়েছে">
+                            <input type="checkbox" class="meal-check hidden" onchange="toggleMeal(3, 'মাঝ-সকালের নাস্তা')">
+                            <div class="meal-box w-8 h-8 rounded-xl border-2 border-pookie-300 bg-white flex items-center justify-center text-transparent transition-all shadow-sm">
+                                ✓
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-7 bg-pookie-50/70 border border-pookie-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-pookie-500 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span>🍎</span> কী খাবেন:
+                            </div>
+                            <p class="text-sm sm:text-[15px] text-[#4a3540] leading-relaxed">
+                                ১টি মাঝারি কম মিষ্টি ফল (পেয়ারা, আপেল, আমড়া বা জাম্বুরা) অথবা ১ কাপ চিনি ছাড়া গ্রিন টি বা আদা চা। 
+                                <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full ml-1">(আনুমানিক প্রোটিন: ~০.৫–২ গ্রাম)</span>
+                            </p>
+                        </div>
+
+                        <div class="md:col-span-5 bg-purple-50/60 border border-purple-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span>💡</span> কেন খাবেন:
+                            </div>
+                            <p class="text-sm text-[#57415e] leading-relaxed">
+                                দুপুরের খাবারের আগে খুব বেশি ক্ষুধা লাগা ঠেকায় এবং অ্যান্টিঅক্সিডেন্ট জোগায়।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meal 4: দুপুর ১:৩০ – ২:০০ -->
+                <div id="meal-card-4" class="pookie-card rounded-3xl p-5 sm:p-6 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="w-10 h-10 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl shadow-inner">🍱</span>
+                            <div>
+                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                    দুপুর ১:৩০ – ২:০০
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
+                                    (দুপুরের খাবার)
+                                </h3>
+                            </div>
+                        </div>
+
+                        <label class="cursor-pointer flex items-center gap-2 select-none" title="সম্পন্ন হয়েছে">
+                            <input type="checkbox" class="meal-check hidden" onchange="toggleMeal(4, 'দুপুরের খাবার')">
+                            <div class="meal-box w-8 h-8 rounded-xl border-2 border-pookie-300 bg-white flex items-center justify-center text-transparent transition-all shadow-sm">
+                                ✓
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-7 bg-pookie-50/70 border border-pookie-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-pookie-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                <span>🍛</span> কী খাবেন:
+                            </div>
+                            <ul class="space-y-1.5 text-sm sm:text-[15px] text-[#4a3540] list-disc list-inside">
+                                <li>১ থেকে ১.৫ কাপ (ছোট বাটির) লাল চালের ভাত বা পরিমিত সাদা ভাত।</li>
+                                <li>১ বাটি ঘন ডাল।</li>
+                                <li>১–২ টুকরো মাছ অথবা ২–৩ টুকরো মুরগির মাংস (চামড়া ছাড়া, কম তেলে রান্না)।</li>
+                                <li>১ বাটি সবুজ শাক বা সবজি (যেমন: করলা, লাউ, পটল, ঢেঁড়স, ব্রকলি) + ১ বাটি শসা-গাজর-লেবুর সালাদ।</li>
+                            </ul>
+                            <div class="mt-2.5">
+                                <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-3 py-1 rounded-full">
+                                    (আনুমানিক প্রোটিন: ~২৮–৩৮ গ্রাম)
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-5 bg-purple-50/60 border border-purple-100 rounded-2xl p-4 flex flex-col justify-center">
+                            <div class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span>💡</span> কেন খাবেন:
+                            </div>
+                            <p class="text-sm text-[#57415e] leading-relaxed">
+                                দুপুরের প্রধান খাবারে মাছ/মাংস, ডাল ও সবজির সমন্বয় রক্তে গ্লুকোজ ও ইনসুলিন দ্রুত বেড়ে যাওয়া কমাতে সাহায্য করে এবং দীর্ঘসময় এনার্জি ধরে রাখে।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meal 5: বিকেল ৫:০০ – ৫:৩০ -->
+                <div id="meal-card-5" class="pookie-card rounded-3xl p-5 sm:p-6 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="w-10 h-10 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl shadow-inner">🫖</span>
+                            <div>
+                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                    বিকেল ৫:০০ – ৫:৩০
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
+                                    (বিকেলের নাস্তা)
+                                </h3>
+                            </div>
+                        </div>
+
+                        <label class="cursor-pointer flex items-center gap-2 select-none" title="সম্পন্ন হয়েছে">
+                            <input type="checkbox" class="meal-check hidden" onchange="toggleMeal(5, 'বিকেলের নাস্তা')">
+                            <div class="meal-box w-8 h-8 rounded-xl border-2 border-pookie-300 bg-white flex items-center justify-center text-transparent transition-all shadow-sm">
+                                ✓
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-7 bg-pookie-50/70 border border-pookie-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-pookie-500 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span>🥤</span> কী খাবেন:
+                            </div>
+                            <p class="text-sm sm:text-[15px] text-[#4a3540] leading-relaxed">
+                                চিনি ছাড়া চা বা গ্রিন টি + ১ বাটি টক দই (শসা কুচি ও সামান্য বিট লবণ দিয়ে) অথবা ১ মুঠো ভাজা ছোলা/বাদাম। 
+                                <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full ml-1">(আনুমানিক প্রোটিন: ~৭–১০ গ্রাম)</span>
+                            </p>
+                        </div>
+
+                        <div class="md:col-span-5 bg-purple-50/60 border border-purple-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span>💡</span> কেন খাবেন:
+                            </div>
+                            <p class="text-sm text-[#57415e] leading-relaxed">
+                                বিকেলের ক্লান্তি কাটায় এবং রাতের খাবারের আগে অতিরিক্ত ক্ষুধা নিয়ন্ত্রণে রাখে।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meal 6: রাত ৮:০০ – ৮:৩০ -->
+                <div id="meal-card-6" class="pookie-card rounded-3xl p-5 sm:p-6 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shadow-inner">🌙</span>
+                            <div>
+                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                    রাত ৮:০০ – ৮:৩০
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
+                                    (রাতের খাবার)
+                                </h3>
+                            </div>
+                        </div>
+
+                        <label class="cursor-pointer flex items-center gap-2 select-none" title="সম্পন্ন হয়েছে">
+                            <input type="checkbox" class="meal-check hidden" onchange="toggleMeal(6, 'রাতের খাবার')">
+                            <div class="meal-box w-8 h-8 rounded-xl border-2 border-pookie-300 bg-white flex items-center justify-center text-transparent transition-all shadow-sm">
+                                ✓
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-7 bg-pookie-50/70 border border-pookie-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-pookie-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                <span>🍽️</span> কী খাবেন:
+                            </div>
+                            <ul class="space-y-1.5 text-sm sm:text-[15px] text-[#4a3540] list-disc list-inside">
+                                <li>১–২টি লাল আটার রুটি অথবা ১ বাটি সবজি ও ডাল মেশানো খিচুড়ি।</li>
+                                <li>১ টুকরো মাছ বা মুরগির মাংস অথবা ১টি ডিমের তরকারি।</li>
+                                <li>১ বাটি সবজি বা স্যুপ।</li>
+                            </ul>
+                            <div class="mt-2.5">
+                                <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-3 py-1 rounded-full">
+                                    (আনুমানিক প্রোটিন: ~২২–৩০ গ্রাম)
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-5 bg-purple-50/60 border border-purple-100 rounded-2xl p-4 flex flex-col justify-center">
+                            <div class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span>💡</span> কেন খাবেন:
+                            </div>
+                            <p class="text-sm text-[#57415e] leading-relaxed">
+                                রাতে হালকা ও প্রোটিন-ফাইবারসমৃদ্ধ খাবার হজমে সুবিধা দেয় এবং রাতের বেলা ইনসুলিন লেভেল স্থিতিশীল রাখতে সাহায্য করে। ঘুমানোর অন্তত ২–৩ ঘণ্টা আগে খাবার শেষ করা ভালো।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meal 7: রাত ১০:০০ | ঘুমানোর আগে (প্রয়োজনে) -->
+                <div id="meal-card-7" class="pookie-card rounded-3xl p-5 sm:p-6 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="w-10 h-10 rounded-2xl bg-yellow-100 text-yellow-600 flex items-center justify-center text-xl shadow-inner">🥛</span>
+                            <div>
+                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                    রাত ১০:০০
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
+                                    ঘুমানোর আগে (প্রয়োজনে)
+                                </h3>
+                            </div>
+                        </div>
+
+                        <label class="cursor-pointer flex items-center gap-2 select-none" title="সম্পন্ন হয়েছে">
+                            <input type="checkbox" class="meal-check hidden" onchange="toggleMeal(7, 'ঘুমানোর আগের হালকা দুধ')">
+                            <div class="meal-box w-8 h-8 rounded-xl border-2 border-pookie-300 bg-white flex items-center justify-center text-transparent transition-all shadow-sm">
+                                ✓
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 bg-pookie-50/70 border border-pookie-100 rounded-2xl p-4">
+                        <div class="text-xs font-bold text-pookie-500 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                            <span>✨</span> কী খাবেন:
+                        </div>
+                        <p class="text-sm sm:text-[15px] text-[#4a3540] leading-relaxed">
+                            খুব ক্ষুধা লাগলে আধা কাপ কুসুম গরম লো-ফ্যাট দুধে এক চিমটি হলুদ (চিনি ছাড়া)। 
+                            <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full ml-1">(আনুমানিক প্রোটিন: ~৩–৪ গ্রাম)</span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: পুরো দিনের মোট প্রোটিন ও ভারসাম্যের চিত্র & যে বিষয়গুলো খেয়াল রাখলে ফল বোঝা সহজ হয় -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+            
+            <!-- Left Card: পুরো দিনের মোট প্রোটিন ও ভারসাম্যের চিত্র -->
+            <div class="lg:col-span-5 pookie-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between bg-gradient-to-br from-white via-pookie-50 to-pookie-lavender/50">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-pookie-100 text-pookie-500 flex items-center justify-center text-2xl mb-4">
+                        🎀
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-[#3d2633] leading-snug">
+                        পুরো দিনের মোট প্রোটিন ও ভারসাম্যের চিত্র
+                    </h2>
+                    <p class="text-sm sm:text-[15px] text-[#5c4350] mt-3 leading-relaxed">
+                        এই নমুনা রুটিন অনুসরণ করলে সারাদিনে মোট প্রায় 
+                        <span class="font-bold text-pookie-500 bg-white px-2 py-0.5 rounded-lg border border-pookie-200">৭৫–৯৫ গ্রাম</span> 
+                        এর কাছাকাছি প্রোটিন আসতে পারে (খাবারের পরিমাণের ওপর নির্ভর করে কমবেশি হতে পারে)।
+                    </p>
+                </div>
+
+                <!-- Visual Summary Meter -->
+                <div class="mt-6 bg-white/90 border border-pookie-200 rounded-2xl p-4">
+                    <div class="flex justify-between text-xs font-bold text-[#4a3540] mb-1.5">
+                        <span>দৈনিক প্রোটিন লক্ষ্যমাত্রা</span>
+                        <span class="text-pookie-500">৭৫–৯৫ গ্রাম / দিন ✨</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-pookie-100 rounded-full overflow-hidden p-0.5">
+                        <div class="h-full bg-gradient-to-r from-pookie-300 via-pookie-400 to-pookie-500 rounded-full w-[88%]"></div>
+                    </div>
+                    <p class="text-[12px] text-gray-500 mt-2 text-center">
+                        সুষম প্রোটিন + ফাইবার = সারা দিন চনমনে ও মিষ্টি হাসি 🌸
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Card: যে বিষয়গুলো খেয়াল রাখলে ফল বোঝা সহজ হয় + Interactive Water Tracker -->
+            <div class="lg:col-span-7 pookie-card rounded-3xl p-6 sm:p-7">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-11 h-11 rounded-2xl bg-pookie-mint text-emerald-600 flex items-center justify-center text-2xl">🌿</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-[#3d2633]">
+                        যে বিষয়গুলো খেয়াল রাখলে ফল বোঝা সহজ হয়
+                    </h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Tip 1: Cooking Oil -->
+                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4">
+                        <h3 class="font-bold text-[#3d2633] text-base flex items-center gap-2">
+                            <span>🍳</span> রান্নার তেল ও ভাজার ধরন:
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-[#5c4350] mt-1 leading-relaxed">
+                            ডুবো তেলে ভাজা খাবার বা অতিরিক্ত তেল-মসলার বদলে সেদ্ধ, গ্রিল, হালকা ভাজি বা ঝোল/স্যুপের মতো পদ্ধতি বেশি উপকারী।
+                        </p>
+                    </div>
+
+                    <!-- Tip 2: Water & Sleep + Interactive Glass Tracker -->
+                    <div class="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-4">
+                        <h3 class="font-bold text-[#3d2633] text-base flex items-center gap-2">
+                            <span>💧</span> পানি ও ঘুম:
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-[#5c4350] mt-1 leading-relaxed">
+                            দিনে প্রায় <span class="font-bold text-sky-600">২.৫–৩ লিটার পানি</span> এবং রাতে <span class="font-bold text-indigo-600">৭–৮ ঘণ্টা ঘুম</span> খাবারের রুটিনের মতোই গুরুত্বপূর্ণ।
+                        </p>
+
+                        <!-- Cute Interactive 10-Glass Water Tracker (Each glass = 300ml -> 10 glasses = 3.0L) -->
+                        <div class="mt-4 pt-3 border-t border-sky-200/60">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-sky-700">পৃথিলার ওয়াটার ট্র্যাকার (প্রতি গ্লাস ~৩০০ মি.লি.):</span>
+                                <span class="text-xs font-bold bg-white text-sky-600 px-2.5 py-0.5 rounded-full border border-sky-200">
+                                    <span id="glass-count-text">0</span> / 10 গ্লাস (<span id="water-liters-inline">0.0</span> লি.)
+                                </span>
+                            </div>
+                            <div id="water-glasses-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 mt-2">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SWEET POOKIE & PROFESSIONAL FOOTER -->
+        <footer class="text-center pb-8 pt-2">
+            <div class="inline-block bg-white/90 border-2 border-pookie-200 rounded-3xl px-6 py-5 shadow-sm max-w-lg mx-auto mb-6">
+                <p class="font-script text-xl text-pookie-500 mb-1">
+                    Made with endless love for Prithila 💕
+                </p>
+                <p class="text-xs sm:text-sm text-[#664b59]">
+                    প্রতিদিন একটু একটু করে নিজের যত্ন নিও। তোমার এই মিষ্টি হাসিটা যেন সবসময় এমনই উজ্জ্বল থাকে! 🌸✨
+                </p>
+            </div>
+
+            <!-- Professional Copyright Footer -->
+            <div class="border-t border-pookie-200/80 pt-5 mt-2 max-w-2xl mx-auto">
+                <p class="font-eng-title text-xs sm:text-sm font-bold tracking-wider text-[#5c4350] uppercase">
+                    © MAHBUBUR RAHMAN — All Rights Reserved
+                </p>
+                <p class="font-script text-sm sm:text-base text-pookie-500 mt-1 tracking-wide">
+                    Forever &amp; Always ❤️
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // State management with localStorage so Prithila's daily progress stays saved
+        const STORAGE_KEY_MEALS = 'prithila_pookie_meals_v1';
+        const STORAGE_KEY_WATER = 'prithila_pookie_water_v1';
+
+        let completedMeals = JSON.parse(localStorage.getItem(STORAGE_KEY_MEALS) || '{}');
+        let waterGlasses = parseInt(localStorage.getItem(STORAGE_KEY_WATER) || '0', 10);
+
+        // Show cute floating toast notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('pookie-toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+
+        // Toggle meal completion
+        function toggleMeal(mealId, mealName) {
+            const card = document.getElementById(`meal-card-${mealId}`);
+            const checkbox = card.querySelector('.meal-check');
+            
+            if (checkbox.checked) {
+                completedMeals[mealId] = true;
+                card.classList.add('meal-completed');
+                showToast(`বাহ! "${mealName}" সম্পন্ন হয়েছে পুকি! 💖`);
+            } else {
+                delete completedMeals[mealId];
+                card.classList.remove('meal-completed');
+            }
+            
+            localStorage.setItem(STORAGE_KEY_MEALS, JSON.stringify(completedMeals));
+            updateSummaryCounts();
+        }
+
+        // Reset all meals for a fresh day
+        function resetMeals() {
+            completedMeals = {};
+            waterGlasses = 0;
+            localStorage.removeItem(STORAGE_KEY_MEALS);
+            localStorage.removeItem(STORAGE_KEY_WATER);
+            
+            for (let i = 1; i <= 7; i++) {
+                const card = document.getElementById(`meal-card-${i}`);
+                if (card) {
+                    card.classList.remove('meal-completed');
+                    const cb = card.querySelector('.meal-check');
+                    if (cb) cb.checked = false;
+                }
+            }
+            renderWaterGlasses();
+            updateSummaryCounts();
+            showToast('নতুন দিনের জন্য সব রিসেট করা হয়েছে! শুভ সকাল পৃথিলা 🌸');
+        }
+
+        // Render interactive 10 water glasses (10 x 300ml = 3.0 Liters)
+        function renderWaterGlasses() {
+            const grid = document.getElementById('water-glasses-grid');
+            grid.innerHTML = '';
+
+            for (let i = 1; i <= 10; i++) {
+                const isFilled = i <= waterGlasses;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `water-glass rounded-xl py-2 px-1 flex flex-col items-center justify-center border text-xs font-bold transition ${
+                    isFilled 
+                    ? 'bg-sky-400 border-sky-500 text-white shadow-sm' 
+                    : 'bg-white border-sky-200 text-sky-400 hover:bg-sky-50'
+                }`;
+                btn.innerHTML = `
+                    <span class="text-base leading-none">${isFilled ? '💧' : '🥛'}</span>
+                    <span class="text-[10px] mt-1">${i}</span>
+                `;
+                btn.onclick = () => {
+                    if (waterGlasses === i) {
+                        waterGlasses = i - 1;
+                    } else {
+                        waterGlasses = i;
+                        if (waterGlasses >= 9) {
+                            showToast('দারুণ! আজকের পানির লক্ষ্যমাত্রা পূরণ হয়েছে! 💧✨');
+                        } else {
+                            showToast(`খুব ভালো! ${waterGlasses} গ্লাস পানি পান সম্পন্ন 💙`);
+                        }
+                    }
+                    localStorage.setItem(STORAGE_KEY_WATER, waterGlasses.toString());
+                    renderWaterGlasses();
+                    updateSummaryCounts();
+                };
+                grid.appendChild(btn);
+            }
+        }
+
+        // Update header & section counters
+        function updateSummaryCounts() {
+            const mealCount = Object.keys(completedMeals).length;
+            const liters = (waterGlasses * 0.3).toFixed(1);
+
+            document.getElementById('completed-meals-count').textContent = mealCount;
+            document.getElementById('water-liters-count').textContent = liters;
+            document.getElementById('glass-count-text').textContent = waterGlasses;
+            document.getElementById('water-liters-inline').textContent = liters;
+        }
+
+        // Restore saved state on page load
+        function initSavedState() {
+            Object.keys(completedMeals).forEach(id => {
+                const card = document.getElementById(`meal-card-${id}`);
+                if (card) {
+                    card.classList.add('meal-completed');
+                    const cb = card.querySelector('.meal-check');
+                    if (cb) cb.checked = true;
+                }
+            });
+            renderWaterGlasses();
+            updateSummaryCounts();
+        }
+
+        // Create subtle floating hearts in background
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const emojis = ['💕', '🌸', '✨', '🌷', '💖', '🎀'];
+            
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-heart text-lg sm:text-xl';
+                el.textContent = emojis[i % emojis.length];
+                el.style.left = `${Math.random() * 96}%`;
+                el.style.animationDuration = `${14 + Math.random() * 14}s`;
+                el.style.animationDelay = `${-Math.random() * 20}s`;
+                container.appendChild(el);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSavedState();
+            createFloatingHearts();
+        });
+    </script>
+</body>
+</html>
