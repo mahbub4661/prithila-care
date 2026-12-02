@@ -110,6 +110,22 @@
             border-color: #ff94b8 !important;
         }
 
+        /* Selectable Breakfast Option Cards */
+        .breakfast-opt-card {
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .breakfast-opt-card:hover {
+            border-color: #ff94b8;
+            background-color: #fff9fb;
+            transform: translateY(-2px);
+        }
+        .breakfast-opt-selected {
+            background: linear-gradient(135deg, #fff0f6 0%, #ffe3ec 100%) !important;
+            border-color: #f42c72 !important;
+            box-shadow: 0 6px 16px -4px rgba(244, 44, 114, 0.22);
+        }
+
         /* Water glass animation */
         .water-glass {
             transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -150,7 +166,7 @@
     <!-- Floating Decorative Hearts Container -->
     <div id="hearts-container" aria-hidden="true"></div>
 
-    <!-- Toast Notification Box (Replaces alert) -->
+    <!-- Toast Notification Box -->
     <div id="pookie-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-white/95 backdrop-blur-md border-2 border-pookie-300 text-pookie-500 px-5 py-3 rounded-2xl shadow-lg flex items-center gap-3 font-medium">
             <span class="text-xl">🎀</span>
@@ -161,17 +177,36 @@
     <!-- Main Wrapper -->
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 relative z-10">
 
-        <!-- Top Cute Dedication Pill -->
-        <div class="flex justify-center sm:justify-start mb-4">
+        <!-- Top Cute Dedication Pill & Sync / Admin Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div class="inline-flex items-center gap-2 bg-white/90 border border-pookie-200 px-4 py-1.5 rounded-full shadow-sm text-sm font-semibold text-pookie-500">
                 <span class="animate-pulse-soft">🌸</span>
                 <span>For My Dearest Wifey</span>
                 <span>💕</span>
             </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <!-- Today's Date Pill -->
+                <div class="bg-white/90 border border-pookie-200 px-3.5 py-1.5 rounded-full shadow-sm text-xs sm:text-sm font-semibold text-[#5c4350]">
+                    📅 <span id="today-date-label">আজকের রুটিন</span>
+                </div>
+
+                <!-- Firebase Sync Status Pill -->
+                <div id="sync-status-pill" class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 px-3.5 py-1.5 rounded-full shadow-sm text-xs font-bold">
+                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                    <span id="sync-status-text">Local Mode</span>
+                </div>
+
+                <!-- Husband's Admin Dashboard Button -->
+                <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-pookie-400 to-pookie-500 hover:from-pookie-500 hover:to-pink-600 text-white px-4 py-1.5 rounded-full shadow-sm text-xs sm:text-sm font-bold transition transform hover:-translate-y-0.5 cursor-pointer">
+                    <span>🔐</span>
+                    <span>Husband's Dashboard</span>
+                </button>
+            </div>
         </div>
 
         <!-- HERO SECTION: Left Heading + Right Cute Couple Photo -->
-        <header class="pookie-card rounded-3xl p-6 sm:p-8 lg:p-10 mb-10 relative overflow-hidden">
+        <header class="pookie-card rounded-3xl p-6 sm:p-8 lg:p-10 mb-8 relative overflow-hidden">
             <!-- Soft decorative background blobs -->
             <div class="absolute -top-12 -left-12 w-40 h-40 bg-pookie-100 rounded-full blur-2xl opacity-70 pointer-events-none"></div>
             <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-pookie-lavender rounded-full blur-2xl opacity-70 pointer-events-none"></div>
@@ -188,7 +223,7 @@
                         Fueling Your Smile <span class="text-pookie-500">Every Day</span>
                     </h1>
 
-                    <!-- Requested Bengali Subtitle (Slightly smaller, sweet & legible) -->
+                    <!-- Bengali Subtitle -->
                     <p class="font-bangla text-base sm:text-lg md:text-[19px] font-medium text-pookie-500/90 mt-2 mb-4">
                         (প্রতিদিন তোমার হাসি অটুট রাখার ছোট্ট প্রয়াস)
                     </p>
@@ -241,6 +276,94 @@
 
             </div>
         </header>
+
+        <!-- TOP DAILY TRACKER HUB: Calories, Protein & Prominent Interactive Water Tracker -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-10">
+            
+            <!-- Left Card: Live Calorie & Protein Bars -->
+            <div class="lg:col-span-5 pookie-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between bg-gradient-to-br from-white via-pookie-50/70 to-amber-50/40">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-2xl bg-pookie-100 text-pookie-500 flex items-center justify-center text-xl shadow-inner">📊</span>
+                            <div>
+                                <h2 class="text-lg font-bold text-[#3d2633] leading-tight">আজকের পুষ্টি প্রোগ্রেস</h2>
+                                <p class="text-xs text-[#664b59]">খাবার টিক দিলেই স্বয়ংক্রিয়ভাবে আপডেট হবে</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Calorie Bar -->
+                        <div class="bg-white/95 border border-amber-200/80 rounded-2xl p-3.5 shadow-sm">
+                            <div class="flex justify-between items-center text-xs sm:text-sm font-bold mb-1.5">
+                                <span class="text-amber-700 flex items-center gap-1.5">🔥 দৈনিক ক্যালরি</span>
+                                <span class="text-amber-600"><span id="today-cal-val">0</span> / 1600 kcal</span>
+                            </div>
+                            <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden p-0.5">
+                                <div id="today-cal-bar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Protein Bar -->
+                        <div class="bg-white/95 border border-pookie-200 rounded-2xl p-3.5 shadow-sm">
+                            <div class="flex justify-between items-center text-xs sm:text-sm font-bold mb-1.5">
+                                <span class="text-pookie-500 flex items-center gap-1.5">💪 দৈনিক প্রোটিন</span>
+                                <span class="text-pookie-500"><span id="today-pro-val">0</span> / 85 g</span>
+                            </div>
+                            <div class="w-full h-3 bg-pookie-100 rounded-full overflow-hidden p-0.5">
+                                <div id="today-pro-bar" class="h-full bg-gradient-to-r from-pookie-300 via-pookie-400 to-pookie-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between text-xs text-[#664b59]">
+                    <span>🌸 প্রতিটি বেলার পুষ্টি তোমার সুস্থতার চাবিকাঠি</span>
+                </div>
+            </div>
+
+            <!-- Right Card: Dedicated Top Water Tracker (Moved Up for Easy Access) -->
+            <div class="lg:col-span-7 pookie-card rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white via-sky-50/70 to-indigo-50/40 border-sky-200/80 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl shadow-inner">💧</span>
+                            <div>
+                                <h2 class="text-lg font-bold text-[#3d2633] leading-tight">পৃথিলার ওয়াটার ট্র্যাকার</h2>
+                                <p class="text-xs text-sky-700 font-medium">প্রতি গ্লাস ~৩০০ মি.লি. • দৈনিক লক্ষ্য ২.৫–৩.০ লিটার</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs sm:text-sm font-bold bg-white text-sky-600 px-3.5 py-1.5 rounded-full border border-sky-200 shadow-sm">
+                                <span id="glass-count-text">0</span> / 10 গ্লাস (<span id="water-liters-inline">0.0</span> লি.)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Water Progress Bar -->
+                    <div class="mb-4">
+                        <div class="w-full h-3.5 bg-sky-100 rounded-full overflow-hidden p-0.5 border border-sky-200/60">
+                            <div id="today-water-bar" class="h-full bg-gradient-to-r from-sky-300 via-sky-400 to-blue-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- 10 Interactive Water Glasses Grid -->
+                    <div id="water-glasses-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-sky-200/60 flex items-center justify-between text-xs text-sky-700">
+                    <span>✨ গ্লাসে ট্যাপ করে তোমার প্রতিদিনের পানি পান রেকর্ড করো পুকি!</span>
+                    <button type="button" onclick="resetWaterOnly()" class="text-sky-600 hover:text-sky-800 font-bold underline cursor-pointer">
+                        রিসেট পানি
+                    </button>
+                </div>
+            </div>
+
+        </section>
 
         <!-- SECTION 1: দৈনন্দিন খাবারে প্রোটিন ও পুষ্টির আনুমানিক হিসাব -->
         <section class="mb-12">
@@ -484,7 +607,7 @@
                     </p>
                 </div>
 
-                <button onclick="resetMeals()" class="self-start sm:self-auto text-xs font-semibold bg-white hover:bg-pookie-50 text-pookie-500 border border-pookie-200 px-3.5 py-2 rounded-xl transition shadow-sm">
+                <button type="button" onclick="resetMeals()" class="self-start sm:self-auto text-xs font-semibold bg-white hover:bg-pookie-50 text-pookie-500 border border-pookie-200 px-3.5 py-2 rounded-xl transition shadow-sm cursor-pointer">
                     🔄 নতুন দিনের রুটিন রিসেট
                 </button>
             </div>
@@ -498,16 +621,19 @@
                         <div class="flex items-center gap-3 flex-wrap">
                             <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shadow-inner">🌅</span>
                             <div>
-                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
-                                    সকাল ৭:০০ – ৭:৩০
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                        সকাল ৭:০০ – ৭:৩০
+                                    </span>
+                                    <span class="bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold px-2.5 py-0.5 rounded-full">🔥 ~৮৫ kcal</span>
+                                    <span class="bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold px-2.5 py-0.5 rounded-full">💪 ~৩g প্রোটিন</span>
+                                </div>
                                 <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
                                     (ঘুম থেকে ওঠার পর)
                                 </h3>
                             </div>
                         </div>
 
-                        <!-- Interactive Checkbox -->
                         <label class="cursor-pointer flex items-center gap-2 select-none" title="সম্পন্ন হয়েছে">
                             <input type="checkbox" class="meal-check hidden" onchange="toggleMeal(1, 'সকালের ডিটক্স পানীয়')">
                             <div class="meal-box w-8 h-8 rounded-xl border-2 border-pookie-300 bg-white flex items-center justify-center text-transparent transition-all shadow-sm">
@@ -543,9 +669,13 @@
                         <div class="flex items-center gap-3 flex-wrap">
                             <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl shadow-inner">🍳</span>
                             <div>
-                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
-                                    সকাল ৮:৩০ – ৯:০০
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                        সকাল ৮:৩০ – ৯:০০
+                                    </span>
+                                    <span id="meal-2-cal-badge" class="bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold px-2.5 py-0.5 rounded-full">🔥 ~৩৩০ kcal</span>
+                                    <span id="meal-2-pro-badge" class="bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold px-2.5 py-0.5 rounded-full">💪 ~১৭g প্রোটিন</span>
+                                </div>
                                 <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
                                     (সকালের নাশতা)
                                 </h3>
@@ -562,23 +692,64 @@
 
                     <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4">
                         <div class="md:col-span-7 bg-pookie-50/70 border border-pookie-100 rounded-2xl p-4">
-                            <div class="text-xs font-bold text-pookie-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                                <span>🥪</span> কী খাবেন (যেকোনো ১টি অপশন):
+                            <div class="flex items-center justify-between mb-2.5">
+                                <div class="text-xs font-bold text-pookie-500 uppercase tracking-wider flex items-center gap-1.5">
+                                    <span>🥪</span> কী খাবেন (যেকোনো ১টি অপশন বেছে নাও):
+                                </div>
+                                <span class="text-[11px] text-pookie-500 font-semibold">ট্যাপ করে সিলেক্ট করো ✨</span>
                             </div>
-                            <ul class="space-y-2.5 text-sm sm:text-[15px] text-[#4a3540]">
-                                <li class="bg-white/90 p-2.5 rounded-xl border border-pookie-100">
-                                    <span class="font-bold text-pookie-500">অপশন ১:</span> ২টি লাল আটার রুটি + ১টি সেদ্ধ বা কম তেলে ভাজা ডিম + ১ বাটি কম তেলে সবজি ভাজি। 
-                                    <span class="inline-block mt-1 sm:mt-0 bg-pookie-100 text-pookie-500 text-xs font-bold px-2 py-0.5 rounded-full">(আনুমানিক প্রোটিন: ~১৫–১৮ গ্রাম)</span>
-                                </li>
-                                <li class="bg-white/90 p-2.5 rounded-xl border border-pookie-100">
-                                    <span class="font-bold text-pookie-500">অপশন ২:</span> ১ বাটি চিনি ছাড়া ওটস (পানি বা অল্প দুধে রান্না) + ৫–৬টি বাদাম + অর্ধেকটা পেয়ারা বা আপেল কুচি + ১টি সেদ্ধ ডিম। 
-                                    <span class="inline-block mt-1 sm:mt-0 bg-pookie-100 text-pookie-500 text-xs font-bold px-2 py-0.5 rounded-full">(আনুমানিক প্রোটিন: ~১৬–২০ গ্রাম)</span>
-                                </li>
-                                <li class="bg-white/90 p-2.5 rounded-xl border border-pookie-100">
-                                    <span class="font-bold text-pookie-500">অপশন ৩:</span> ১ কাপ সেদ্ধ ছোলা/মুগ ডালের চাট (শসা, টমেটো, পেঁয়াজ, কাঁচামরিচ, লেবু) + ১টি ডিম। 
-                                    <span class="inline-block mt-1 sm:mt-0 bg-pookie-100 text-pookie-500 text-xs font-bold px-2 py-0.5 rounded-full">(আনুমানিক প্রোটিন: ~১৯–২১ গ্রাম)</span>
-                                </li>
-                            </ul>
+                            <div class="space-y-2.5 text-sm sm:text-[15px] text-[#4a3540]">
+                                <!-- Breakfast Option 1 -->
+                                <div id="breakfast-opt-1" onclick="selectBreakfastOption(1)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') selectBreakfastOption(1)" class="breakfast-opt-card bg-white/95 p-3 rounded-2xl border-2 border-pookie-100 flex items-start gap-3">
+                                    <div id="breakfast-radio-1" class="w-5 h-5 mt-0.5 rounded-full border-2 border-pookie-300 bg-white flex items-center justify-center flex-shrink-0 text-[11px] font-bold text-transparent transition-all">
+                                        ✓
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                                            <span class="font-bold text-pookie-500">অপশন ১ (রুটি, ডিম ও সবজি)</span>
+                                            <span id="breakfast-badge-1" class="hidden text-[11px] font-bold bg-pookie-500 text-white px-2.5 py-0.5 rounded-full shadow-sm">নির্বাচিত ✓</span>
+                                        </div>
+                                        <p class="leading-relaxed">
+                                            ২টি লাল আটার রুটি + ১টি সেদ্ধ বা কম তেলে ভাজা ডিম + ১ বাটি কম তেলে সবজি ভাজি।
+                                        </p>
+                                        <span class="inline-block mt-1.5 bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full">(~৩৩০ kcal • প্রোটিন: ~১৫–১৮ গ্রাম)</span>
+                                    </div>
+                                </div>
+
+                                <!-- Breakfast Option 2 -->
+                                <div id="breakfast-opt-2" onclick="selectBreakfastOption(2)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') selectBreakfastOption(2)" class="breakfast-opt-card bg-white/95 p-3 rounded-2xl border-2 border-pookie-100 flex items-start gap-3">
+                                    <div id="breakfast-radio-2" class="w-5 h-5 mt-0.5 rounded-full border-2 border-pookie-300 bg-white flex items-center justify-center flex-shrink-0 text-[11px] font-bold text-transparent transition-all">
+                                        ✓
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                                            <span class="font-bold text-pookie-500">অপশন ২ (ওটস, বাদাম, ফল ও ডিম)</span>
+                                            <span id="breakfast-badge-2" class="hidden text-[11px] font-bold bg-pookie-500 text-white px-2.5 py-0.5 rounded-full shadow-sm">নির্বাচিত ✓</span>
+                                        </div>
+                                        <p class="leading-relaxed">
+                                            ১ বাটি চিনি ছাড়া ওটস (পানি বা অল্প দুধে রান্না) + ৫–৬টি বাদাম + অর্ধেকটা পেয়ারা বা আপেল কুচি + ১টি সেদ্ধ ডিম।
+                                        </p>
+                                        <span class="inline-block mt-1.5 bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full">(~৩৫০ kcal • প্রোটিন: ~১৬–২০ গ্রাম)</span>
+                                    </div>
+                                </div>
+
+                                <!-- Breakfast Option 3 -->
+                                <div id="breakfast-opt-3" onclick="selectBreakfastOption(3)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') selectBreakfastOption(3)" class="breakfast-opt-card bg-white/95 p-3 rounded-2xl border-2 border-pookie-100 flex items-start gap-3">
+                                    <div id="breakfast-radio-3" class="w-5 h-5 mt-0.5 rounded-full border-2 border-pookie-300 bg-white flex items-center justify-center flex-shrink-0 text-[11px] font-bold text-transparent transition-all">
+                                        ✓
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                                            <span class="font-bold text-pookie-500">অপশন ৩ (ছোলা/মুগ চাট ও ডিম)</span>
+                                            <span id="breakfast-badge-3" class="hidden text-[11px] font-bold bg-pookie-500 text-white px-2.5 py-0.5 rounded-full shadow-sm">নির্বাচিত ✓</span>
+                                        </div>
+                                        <p class="leading-relaxed">
+                                            ১ কাপ সেদ্ধ ছোলা/মুগ ডালের চাট (শসা, টমেটো, পেঁয়াজ, কাঁচামরিচ, লেবু) + ১টি ডিম।
+                                        </p>
+                                        <span class="inline-block mt-1.5 bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full">(~৩৪০ kcal • প্রোটিন: ~১৯–২১ গ্রাম)</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="md:col-span-5 bg-purple-50/60 border border-purple-100 rounded-2xl p-4 flex flex-col justify-center">
@@ -598,9 +769,13 @@
                         <div class="flex items-center gap-3 flex-wrap">
                             <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shadow-inner">🍏</span>
                             <div>
-                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
-                                    সকাল ১১:০০ – ১১:৩০
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                        সকাল ১১:০০ – ১১:৩০
+                                    </span>
+                                    <span class="bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold px-2.5 py-0.5 rounded-full">🔥 ~৯০ kcal</span>
+                                    <span class="bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold px-2.5 py-0.5 rounded-full">💪 ~২g প্রোটিন</span>
+                                </div>
                                 <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
                                     (মাঝ-সকালের নাস্তা)
                                 </h3>
@@ -622,7 +797,7 @@
                             </div>
                             <p class="text-sm sm:text-[15px] text-[#4a3540] leading-relaxed">
                                 ১টি মাঝারি কম মিষ্টি ফল (পেয়ারা, আপেল, আমড়া বা জাম্বুরা) অথবা ১ কাপ চিনি ছাড়া গ্রিন টি বা আদা চা। 
-                                <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full ml-1">(আনুমানিক প্রোটিন: ~০.৫–২ গ্রাম)</span>
+                                <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full ml-1">(~৯০ kcal • প্রোটিন: ~০.৫–২ গ্রাম)</span>
                             </p>
                         </div>
 
@@ -643,9 +818,13 @@
                         <div class="flex items-center gap-3 flex-wrap">
                             <span class="w-10 h-10 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl shadow-inner">🍱</span>
                             <div>
-                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
-                                    দুপুর ১:৩০ – ২:০০
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                        দুপুর ১:৩০ – ২:০০
+                                    </span>
+                                    <span class="bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold px-2.5 py-0.5 rounded-full">🔥 ~৫২০ kcal</span>
+                                    <span class="bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold px-2.5 py-0.5 rounded-full">💪 ~৩২g প্রোটিন</span>
+                                </div>
                                 <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
                                     (দুপুরের খাবার)
                                 </h3>
@@ -673,7 +852,7 @@
                             </ul>
                             <div class="mt-2.5">
                                 <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-3 py-1 rounded-full">
-                                    (আনুমানিক প্রোটিন: ~২৮–৩৮ গ্রাম)
+                                    (~৫২০ kcal • আনুমানিক প্রোটিন: ~২৮–৩৮ গ্রাম)
                                 </span>
                             </div>
                         </div>
@@ -695,9 +874,13 @@
                         <div class="flex items-center gap-3 flex-wrap">
                             <span class="w-10 h-10 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl shadow-inner">🫖</span>
                             <div>
-                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
-                                    বিকেল ৫:০০ – ৫:৩০
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                        বিকেল ৫:০০ – ৫:৩০
+                                    </span>
+                                    <span class="bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold px-2.5 py-0.5 rounded-full">🔥 ~১৪৫ kcal</span>
+                                    <span class="bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold px-2.5 py-0.5 rounded-full">💪 ~৮g প্রোটিন</span>
+                                </div>
                                 <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
                                     (বিকেলের নাস্তা)
                                 </h3>
@@ -719,7 +902,7 @@
                             </div>
                             <p class="text-sm sm:text-[15px] text-[#4a3540] leading-relaxed">
                                 চিনি ছাড়া চা বা গ্রিন টি + ১ বাটি টক দই (শসা কুচি ও সামান্য বিট লবণ দিয়ে) অথবা ১ মুঠো ভাজা ছোলা/বাদাম। 
-                                <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full ml-1">(আনুমানিক প্রোটিন: ~৭–১০ গ্রাম)</span>
+                                <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full ml-1">(~১৪৫ kcal • প্রোটিন: ~৭–১০ গ্রাম)</span>
                             </p>
                         </div>
 
@@ -740,9 +923,13 @@
                         <div class="flex items-center gap-3 flex-wrap">
                             <span class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shadow-inner">🌙</span>
                             <div>
-                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
-                                    রাত ৮:০০ – ৮:৩০
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                        রাত ৮:০০ – ৮:৩০
+                                    </span>
+                                    <span class="bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold px-2.5 py-0.5 rounded-full">🔥 ~৩৭০ kcal</span>
+                                    <span class="bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold px-2.5 py-0.5 rounded-full">💪 ~২৫g প্রোটিন</span>
+                                </div>
                                 <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
                                     (রাতের খাবার)
                                 </h3>
@@ -769,7 +956,7 @@
                             </ul>
                             <div class="mt-2.5">
                                 <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-3 py-1 rounded-full">
-                                    (আনুমানিক প্রোটিন: ~২২–৩০ গ্রাম)
+                                    (~৩৭০ kcal • আনুমানিক প্রোটিন: ~২২–৩০ গ্রাম)
                                 </span>
                             </div>
                         </div>
@@ -791,9 +978,13 @@
                         <div class="flex items-center gap-3 flex-wrap">
                             <span class="w-10 h-10 rounded-2xl bg-yellow-100 text-yellow-600 flex items-center justify-center text-xl shadow-inner">🥛</span>
                             <div>
-                                <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
-                                    রাত ১০:০০
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-block bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-0.5 rounded-full">
+                                        রাত ১০:০০
+                                    </span>
+                                    <span class="bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold px-2.5 py-0.5 rounded-full">🔥 ~৬৫ kcal</span>
+                                    <span class="bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold px-2.5 py-0.5 rounded-full">💪 ~৪g প্রোটিন</span>
+                                </div>
                                 <h3 class="text-lg sm:text-xl font-bold text-[#3d2633] mt-1">
                                     ঘুমানোর আগে (প্রয়োজনে)
                                 </h3>
@@ -814,7 +1005,7 @@
                         </div>
                         <p class="text-sm sm:text-[15px] text-[#4a3540] leading-relaxed">
                             খুব ক্ষুধা লাগলে আধা কাপ কুসুম গরম লো-ফ্যাট দুধে এক চিমটি হলুদ (চিনি ছাড়া)। 
-                            <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full ml-1">(আনুমানিক প্রোটিন: ~৩–৪ গ্রাম)</span>
+                            <span class="inline-block bg-pookie-100 text-pookie-500 text-xs font-bold px-2.5 py-0.5 rounded-full ml-1">(~৬৫ kcal • প্রোটিন: ~৩–৪ গ্রাম)</span>
                         </p>
                     </div>
                 </div>
@@ -823,7 +1014,7 @@
         </section>
 
         <!-- SECTION 3: পুরো দিনের মোট প্রোটিন ও ভারসাম্যের চিত্র & যে বিষয়গুলো খেয়াল রাখলে ফল বোঝা সহজ হয় -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
             
             <!-- Left Card: পুরো দিনের মোট প্রোটিন ও ভারসাম্যের চিত্র -->
             <div class="lg:col-span-5 pookie-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between bg-gradient-to-br from-white via-pookie-50 to-pookie-lavender/50">
@@ -856,51 +1047,89 @@
                 </div>
             </div>
 
-            <!-- Right Card: যে বিষয়গুলো খেয়াল রাখলে ফল বোঝা সহজ হয় + Interactive Water Tracker -->
-            <div class="lg:col-span-7 pookie-card rounded-3xl p-6 sm:p-7">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="w-11 h-11 rounded-2xl bg-pookie-mint text-emerald-600 flex items-center justify-center text-2xl">🌿</span>
-                    <h2 class="text-xl sm:text-2xl font-bold text-[#3d2633]">
-                        যে বিষয়গুলো খেয়াল রাখলে ফল বোঝা সহজ হয়
-                    </h2>
-                </div>
-
-                <div class="space-y-4">
-                    <!-- Tip 1: Cooking Oil -->
-                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4">
-                        <h3 class="font-bold text-[#3d2633] text-base flex items-center gap-2">
-                            <span>🍳</span> রান্নার তেল ও ভাজার ধরন:
-                        </h3>
-                        <p class="text-sm sm:text-[15px] text-[#5c4350] mt-1 leading-relaxed">
-                            ডুবো তেলে ভাজা খাবার বা অতিরিক্ত তেল-মসলার বদলে সেদ্ধ, গ্রিল, হালকা ভাজি বা ঝোল/স্যুপের মতো পদ্ধতি বেশি উপকারী।
-                        </p>
+            <!-- Right Card: যে বিষয়গুলো খেয়াল রাখলে ফল বোঝা সহজ হয় (Focused purely on advice) -->
+            <div class="lg:col-span-7 pookie-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-11 h-11 rounded-2xl bg-pookie-mint text-emerald-600 flex items-center justify-center text-2xl">🌿</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#3d2633]">
+                            যে বিষয়গুলো খেয়াল রাখলে ফল বোঝা সহজ হয়
+                        </h2>
                     </div>
 
-                    <!-- Tip 2: Water & Sleep + Interactive Glass Tracker -->
-                    <div class="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-4">
-                        <h3 class="font-bold text-[#3d2633] text-base flex items-center gap-2">
-                            <span>💧</span> পানি ও ঘুম:
-                        </h3>
-                        <p class="text-sm sm:text-[15px] text-[#5c4350] mt-1 leading-relaxed">
-                            দিনে প্রায় <span class="font-bold text-sky-600">২.৫–৩ লিটার পানি</span> এবং রাতে <span class="font-bold text-indigo-600">৭–৮ ঘণ্টা ঘুম</span> খাবারের রুটিনের মতোই গুরুত্বপূর্ণ।
-                        </p>
+                    <div class="space-y-4">
+                        <!-- Tip 1: Cooking Oil -->
+                        <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4">
+                            <h3 class="font-bold text-[#3d2633] text-base flex items-center gap-2">
+                                <span>🍳</span> রান্নার তেল ও ভাজার ধরন:
+                            </h3>
+                            <p class="text-sm sm:text-[15px] text-[#5c4350] mt-1 leading-relaxed">
+                                ডুবো তেলে ভাজা খাবার বা অতিরিক্ত তেল-মসলার বদলে সেদ্ধ, গ্রিল, হালকা ভাজি বা ঝোল/স্যুপের মতো পদ্ধতি বেশি উপকারী।
+                            </p>
+                        </div>
 
-                        <!-- Cute Interactive 10-Glass Water Tracker (Each glass = 300ml -> 10 glasses = 3.0L) -->
-                        <div class="mt-4 pt-3 border-t border-sky-200/60">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-bold text-sky-700">পৃথিলার ওয়াটার ট্র্যাকার (প্রতি গ্লাস ~৩০০ মি.লি.):</span>
-                                <span class="text-xs font-bold bg-white text-sky-600 px-2.5 py-0.5 rounded-full border border-sky-200">
-                                    <span id="glass-count-text">0</span> / 10 গ্লাস (<span id="water-liters-inline">0.0</span> লি.)
-                                </span>
-                            </div>
-                            <div id="water-glasses-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 mt-2">
-                                <!-- Generated by JS -->
-                            </div>
+                        <!-- Tip 2: Water & Sleep Advice -->
+                        <div class="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-4">
+                            <h3 class="font-bold text-[#3d2633] text-base flex items-center gap-2">
+                                <span>💤</span> পানি ও ঘুম:
+                            </h3>
+                            <p class="text-sm sm:text-[15px] text-[#5c4350] mt-1 leading-relaxed">
+                                দিনে প্রায় <span class="font-bold text-sky-600">২.৫–৩ লিটার পানি</span> এবং রাতে <span class="font-bold text-indigo-600">৭–৮ ঘণ্টা ঘুম</span> খাবারের রুটিনের মতোই গুরুত্বপূর্ণ।
+                            </p>
                         </div>
                     </div>
                 </div>
+
+                <div class="mt-4 pt-3 border-t border-pookie-100 text-xs text-[#664b59] flex items-center justify-between">
+                    <span>🌷 ছোট্ট ছোট্ট স্বাস্থ্যকর অভ্যাসেই বড় পরিবর্তন আসে!</span>
+                    <span class="font-semibold text-pookie-500">Stay Healthy 💕</span>
+                </div>
             </div>
 
+        </section>
+
+        <!-- SECTION 4: গতকাল যা করা হয়েছে (Yesterday's Activity Recap) -->
+        <section class="pookie-card rounded-3xl p-6 sm:p-7 mb-12 bg-gradient-to-br from-white via-pookie-lavender/40 to-pookie-50/70 border-purple-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-11 h-11 rounded-2xl bg-pookie-lavender text-purple-600 flex items-center justify-center text-2xl shadow-inner">🕰️</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#3d2633]">
+                            গতকাল যা করা হয়েছে <span class="text-sm sm:text-base font-medium text-purple-600">(Yesterday's Activity)</span>
+                        </h2>
+                        <p id="yesterday-date-label" class="text-xs sm:text-sm text-[#664b59]">গতকালের তারিখ লোড হচ্ছে...</p>
+                    </div>
+                </div>
+                <span class="bg-purple-100 text-purple-700 text-xs font-bold px-3.5 py-1 rounded-full">
+                    📅 ডেইলি হিস্ট্রি লগ
+                </span>
+            </div>
+
+            <!-- Yesterday's Summary Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                <div class="bg-white/95 border border-amber-200/80 rounded-2xl p-4 text-center shadow-sm">
+                    <div class="text-xs font-bold text-gray-400 uppercase">গতকালকের ক্যালরি</div>
+                    <div id="yest-cal-val" class="text-xl sm:text-2xl font-bold text-amber-600 mt-1">0 kcal</div>
+                </div>
+                <div class="bg-white/95 border border-pookie-200 rounded-2xl p-4 text-center shadow-sm">
+                    <div class="text-xs font-bold text-gray-400 uppercase">গতকালকের প্রোটিন</div>
+                    <div id="yest-pro-val" class="text-xl sm:text-2xl font-bold text-pookie-500 mt-1">0 g</div>
+                </div>
+                <div class="bg-white/95 border border-sky-200/80 rounded-2xl p-4 text-center shadow-sm">
+                    <div class="text-xs font-bold text-gray-400 uppercase">গতকালকের পানি পান</div>
+                    <div id="yest-water-val" class="text-xl sm:text-2xl font-bold text-sky-600 mt-1">0 গ্লাস (0.0 লি.)</div>
+                </div>
+            </div>
+
+            <!-- Yesterday's Completed Meals Chips -->
+            <div class="bg-white/80 border border-purple-100 rounded-2xl p-4">
+                <div class="text-xs font-bold text-purple-700 uppercase tracking-wider mb-2.5">
+                    ✅ গতকাল সম্পন্ন করা খাবারের বেলাসমূহ:
+                </div>
+                <div id="yesterday-meals-list" class="flex flex-wrap gap-2">
+                    <span class="text-xs sm:text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">গতকালের কোনো রেকর্ড এখনো জমা হয়নি</span>
+                </div>
+            </div>
         </section>
 
         <!-- SWEET POOKIE & PROFESSIONAL FOOTER -->
@@ -927,76 +1156,339 @@
 
     </div>
 
-    <script>
-        // State management with localStorage so Prithila's daily progress stays saved
-        const STORAGE_KEY_MEALS = 'prithila_pookie_meals_v1';
-        const STORAGE_KEY_WATER = 'prithila_pookie_water_v1';
-
-        let completedMeals = JSON.parse(localStorage.getItem(STORAGE_KEY_MEALS) || '{}');
-        let waterGlasses = parseInt(localStorage.getItem(STORAGE_KEY_WATER) || '0', 10);
-
-        // Show cute floating toast notification
-        let toastTimeout;
-        function showToast(msg) {
-            const toast = document.getElementById('pookie-toast');
-            const toastMsg = document.getElementById('toast-message');
-            toastMsg.textContent = msg;
-            toast.classList.remove('translate-y-24', 'opacity-0');
+    <!-- HUSBAND'S PASSWORD-PROTECTED DASHBOARD MODAL -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3d2633]/50 backdrop-blur-sm p-4">
+        <div class="bg-white border-2 border-pookie-300 rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl relative">
             
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 2800);
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-pookie-100 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-pookie-100 text-pookie-500 flex items-center justify-center text-lg">💖</span>
+                    <h3 class="text-lg sm:text-xl font-bold text-[#3d2633]">Husband's Monitoring Dashboard</h3>
+                </div>
+                <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-pookie-50 hover:bg-pookie-100 text-pookie-500 font-bold flex items-center justify-center transition cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Password Login View -->
+            <div id="admin-login-view" class="space-y-4">
+                <p class="text-sm text-[#664b59]">
+                    পৃথিলার আজকের ও গতকালকের খাবারের লাইভ আপডেট এবং পুষ্টির হিসাব দেখতে অ্যাডমিন পাসওয়ার্ড দাও:
+                </p>
+                <div>
+                    <input 
+                        type="password" 
+                        id="admin-password-input" 
+                        placeholder="পাসওয়ার্ড লিখো..." 
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-pookie-200 focus:border-pookie-400 outline-none text-sm"
+                        onkeydown="if(event.key==='Enter') submitAdminLogin()"
+                    >
+                    <p id="admin-login-error" class="text-xs font-bold text-rose-500 mt-1.5 hidden">
+                        ❌ পাসওয়ার্ড সঠিক নয়! আবার চেষ্টা করো।
+                    </p>
+                </div>
+                <button type="button" onclick="submitAdminLogin()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pookie-400 to-pookie-500 hover:from-pookie-500 hover:to-pink-600 text-white font-bold text-sm shadow-md transition cursor-pointer">
+                    🔓 ড্যাশবোর্ডে প্রবেশ করো
+                </button>
+            </div>
+
+            <!-- Unlocked Dashboard View -->
+            <div id="admin-dashboard-view" class="hidden space-y-5">
+                
+                <!-- Today's Live Report -->
+                <div class="bg-pookie-50/90 border border-pookie-200 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-pookie-500 text-base">📅 আজকের লাইভ রিপোর্ট (<span id="dash-today-date"></span>)</h4>
+                        <span id="dash-sync-badge" class="text-[11px] font-bold bg-white text-emerald-600 border border-emerald-200 px-2.5 py-0.5 rounded-full">Live</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 mb-3">
+                        <div class="bg-white rounded-xl p-2.5 text-center border border-pookie-100">
+                            <div class="text-[11px] text-gray-400 font-semibold">ক্যালরি</div>
+                            <div class="text-sm sm:text-base font-bold text-amber-600"><span id="dash-today-cal">0</span> kcal</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-2.5 text-center border border-pookie-100">
+                            <div class="text-[11px] text-gray-400 font-semibold">প্রোটিন</div>
+                            <div class="text-sm sm:text-base font-bold text-pookie-500"><span id="dash-today-pro">0</span> g</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-2.5 text-center border border-pookie-100">
+                            <div class="text-[11px] text-gray-400 font-semibold">পানি</div>
+                            <div class="text-sm sm:text-base font-bold text-sky-600"><span id="dash-today-water">0</span>/10 গ্লাস</div>
+                        </div>
+                    </div>
+
+                    <div class="text-xs font-bold text-[#4a3540] mb-1.5">আজ সম্পন্ন করা বেলাসমূহ:</div>
+                    <ul id="dash-today-meals" class="text-xs sm:text-sm text-[#5c4350] space-y-1 list-disc list-inside bg-white/80 rounded-xl p-3 border border-pookie-100">
+                        <li>এখনো কোনো বেলা টিক দেওয়া হয়নি</li>
+                    </ul>
+                </div>
+
+                <!-- Yesterday's Report -->
+                <div class="bg-purple-50/80 border border-purple-200 rounded-2xl p-4 sm:p-5">
+                    <h4 class="font-bold text-purple-700 text-base mb-3">🕰️ গতকালকের রিপোর্ট (<span id="dash-yest-date"></span>)</h4>
+
+                    <div class="grid grid-cols-3 gap-2.5 mb-3">
+                        <div class="bg-white rounded-xl p-2.5 text-center border border-purple-100">
+                            <div class="text-[11px] text-gray-400 font-semibold">ক্যালরি</div>
+                            <div class="text-sm sm:text-base font-bold text-amber-600"><span id="dash-yest-cal">0</span> kcal</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-2.5 text-center border border-purple-100">
+                            <div class="text-[11px] text-gray-400 font-semibold">প্রোটিন</div>
+                            <div class="text-sm sm:text-base font-bold text-pookie-500"><span id="dash-yest-pro">0</span> g</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-2.5 text-center border border-purple-100">
+                            <div class="text-[11px] text-gray-400 font-semibold">পানি</div>
+                            <div class="text-sm sm:text-base font-bold text-sky-600"><span id="dash-yest-water">0</span>/10 গ্লাস</div>
+                        </div>
+                    </div>
+
+                    <div class="text-xs font-bold text-[#4a3540] mb-1.5">গতকাল সম্পন্ন করা বেলাসমূহ:</div>
+                    <ul id="dash-yest-meals" class="text-xs sm:text-sm text-[#5c4350] space-y-1 list-disc list-inside bg-white/80 rounded-xl p-3 border border-purple-100">
+                        <li>গতকালের কোনো রেকর্ড পাওয়া যায়নি</li>
+                    </ul>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <span id="dash-last-updated" class="text-xs text-gray-400">Synced with Firebase</span>
+                    <button type="button" onclick="logoutAdmin()" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 px-3.5 py-1.5 rounded-xl transition cursor-pointer">
+                        লগআউট
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Compat SDKs for Realtime Database -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <script>
+        // Exact Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD_06J-eKsF2JDnnND9oaeiea7g5lr0xeA",
+            authDomain: "prithila-care.firebaseapp.com",
+            databaseURL: "https://prithila-care-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "prithila-care",
+            storageBucket: "prithila-care.firebasestorage.app",
+            messagingSenderId: "757474783032",
+            appId: "1:757474783032:web:426fde87e7fc22f93b1bcd"
+        };
+
+        const ADMIN_PASS = "mahbub123";
+        const CALORIE_GOAL = 1600;
+        const PROTEIN_GOAL = 85;
+        const WATER_GOAL_GLASSES = 10; // 10 x 300ml = 3.0L
+
+        // Selectable Breakfast Options Metadata
+        const BREAKFAST_OPTIONS = {
+            1: { label: "অপশন ১ (রুটি, ডিম ও সবজি)", calories: 330, protein: 17, bnCal: "৩৩০", bnPro: "১৭" },
+            2: { label: "অপশন ২ (ওটস, বাদাম, ফল ও ডিম)", calories: 350, protein: 18, bnCal: "৩৫০", bnPro: "১৮" },
+            3: { label: "অপশন ৩ (ছোলা/মুগ চাট ও ডিম)", calories: 340, protein: 20, bnCal: "৩৪০", bnPro: "২০" }
+        };
+
+        // Meal Metadata for Calorie & Protein Calculation
+        const MEAL_META = {
+            1: { title: "সকাল ৭:০০ – ৭:৩০ (ঘুম থেকে ওঠার পর)", calories: 85, protein: 3 },
+            2: { title: "সকাল ৮:৩০ – ৯:০০ (সকালের নাশতা)", calories: 330, protein: 17 },
+            3: { title: "সকাল ১১:০০ – ১১:৩০ (মাঝ-সকালের নাস্তা)", calories: 90, protein: 2 },
+            4: { title: "দুপুর ১:৩০ – ২:০০ (দুপুরের খাবার)", calories: 520, protein: 32 },
+            5: { title: "বিকেল ৫:০০ – ৫:৩০ (বিকেলের নাস্তা)", calories: 145, protein: 8 },
+            6: { title: "রাত ৮:০০ – ৮:৩০ (রাতের খাবার)", calories: 370, protein: 25 },
+            7: { title: "রাত ১০:০০ (ঘুমানোর আগে)", calories: 65, protein: 4 }
+        };
+
+        // Date Helpers
+        function getLocalDateKey(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function formatBanglaDate(dateStr) {
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            const months = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+            return `${parseInt(parts[2], 10)} ${months[parseInt(parts[1], 10) - 1]}, ${parts[0]}`;
+        }
+
+        const TODAY_KEY = getLocalDateKey(0);
+        const YESTERDAY_KEY = getLocalDateKey(-1);
+
+        // LocalStorage Fallback Keys
+        const STORAGE_LOGS_KEY = 'prithila_pookie_daily_logs_v2';
+        let dailyLogs = {};
+        let db = null;
+        let isFirebaseConnected = false;
+        let isAdminAuthenticated = false;
+
+        // Initialize Firebase safely
+        try {
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+            db = firebase.database();
+        } catch (err) {
+            console.error("Firebase initialization warning:", err);
+        }
+
+        function loadLocalLogs() {
+            try {
+                const raw = localStorage.getItem(STORAGE_LOGS_KEY);
+                if (raw) {
+                    dailyLogs = JSON.parse(raw);
+                }
+            } catch (e) {
+                dailyLogs = {};
+            }
+        }
+
+        function saveLocalLogs() {
+            try {
+                localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(dailyLogs));
+            } catch (e) {}
+        }
+
+        function ensureDayRecord(dateKey) {
+            if (!dailyLogs[dateKey]) {
+                dailyLogs[dateKey] = {
+                    meals: {},
+                    breakfastOption: null,
+                    waterGlasses: 0,
+                    updatedAt: new Date().toISOString()
+                };
+            }
+            if (!dailyLogs[dateKey].meals) {
+                dailyLogs[dateKey].meals = {};
+            }
+            if (typeof dailyLogs[dateKey].breakfastOption === 'undefined') {
+                dailyLogs[dateKey].breakfastOption = null;
+            }
+            if (typeof dailyLogs[dateKey].waterGlasses !== 'number') {
+                dailyLogs[dateKey].waterGlasses = 0;
+            }
+        }
+
+        // Persist to localStorage & Firebase Realtime Database
+        function syncDayRecord(dateKey) {
+            ensureDayRecord(dateKey);
+            dailyLogs[dateKey].updatedAt = new Date().toISOString();
+            saveLocalLogs();
+
+            if (db) {
+                db.ref(`prithilaDailyLogs/${dateKey}`).set(dailyLogs[dateKey]).catch((err) => {
+                    console.warn("Firebase write skipped/offline:", err);
+                });
+        // Select a specific Breakfast Option (1, 2, or 3)
+        function selectBreakfastOption(optNum) {
+            ensureDayRecord(TODAY_KEY);
+            dailyLogs[TODAY_KEY].breakfastOption = optNum;
+            dailyLogs[TODAY_KEY].meals[2] = true;
+
+            const opt = BREAKFAST_OPTIONS[optNum];
+            showToast(`সকালের নাশতায় "${opt.label}" সিলেক্ট হয়েছে! 💖`);
+            syncDayRecord(TODAY_KEY);
         }
 
         // Toggle meal completion
         function toggleMeal(mealId, mealName) {
+            ensureDayRecord(TODAY_KEY);
             const card = document.getElementById(`meal-card-${mealId}`);
             const checkbox = card.querySelector('.meal-check');
             
             if (checkbox.checked) {
-                completedMeals[mealId] = true;
+                dailyLogs[TODAY_KEY].meals[mealId] = true;
+                if (mealId === 2 && !dailyLogs[TODAY_KEY].breakfastOption) {
+                    dailyLogs[TODAY_KEY].breakfastOption = 1;
+                }
                 card.classList.add('meal-completed');
                 showToast(`বাহ! "${mealName}" সম্পন্ন হয়েছে পুকি! 💖`);
             } else {
-                delete completedMeals[mealId];
+                delete dailyLogs[TODAY_KEY].meals[mealId];
+                if (mealId === 2) {
+                    dailyLogs[TODAY_KEY].breakfastOption = null;
+                }
                 card.classList.remove('meal-completed');
             }
             
-            localStorage.setItem(STORAGE_KEY_MEALS, JSON.stringify(completedMeals));
-            updateSummaryCounts();
+            syncDayRecord(TODAY_KEY);
         }
 
-        // Reset all meals for a fresh day
+        // Reset all meals & water for a fresh day
         function resetMeals() {
-            completedMeals = {};
-            waterGlasses = 0;
-            localStorage.removeItem(STORAGE_KEY_MEALS);
-            localStorage.removeItem(STORAGE_KEY_WATER);
-            
-            for (let i = 1; i <= 7; i++) {
-                const card = document.getElementById(`meal-card-${i}`);
-                if (card) {
-                    card.classList.remove('meal-completed');
-                    const cb = card.querySelector('.meal-check');
-                    if (cb) cb.checked = false;
-                }
-            }
-            renderWaterGlasses();
-            updateSummaryCounts();
+            dailyLogs[TODAY_KEY] = {
+                meals: {},
+                breakfastOption: null,
+                waterGlasses: 0,
+                updatedAt: new Date().toISOString()
+            };
+            syncDayRecord(TODAY_KEY);
             showToast('নতুন দিনের জন্য সব রিসেট করা হয়েছে! শুভ সকাল পৃথিলা 🌸');
         }
 
+        // Reset water only
+        function resetWaterOnly() {
+            ensureDayRecord(TODAY_KEY);
+            dailyLogs[TODAY_KEY].waterGlasses = 0;
+            syncDayRecord(TODAY_KEY);
+            showToast('পানির হিসাব রিসেট করা হয়েছে 💧');
+        }
+
+        // Calculate nutrition & water summary for any date
+        function getDaySummary(dateKey) {
+            const record = dailyLogs[dateKey] || { meals: {}, breakfastOption: null, waterGlasses: 0 };
+            const mealsMap = record.meals || {};
+            const selectedBreakfastOpt = record.breakfastOption && BREAKFAST_OPTIONS[record.breakfastOption]
+                ? BREAKFAST_OPTIONS[record.breakfastOption]
+                : null;
+
+            let totalCal = 0;
+            let totalPro = 0;
+            const completedTitles = [];
+
+            Object.keys(MEAL_META).forEach((id) => {
+                if (mealsMap[id]) {
+                    if (Number(id) === 2) {
+                        const bOpt = selectedBreakfastOpt || BREAKFAST_OPTIONS[1];
+                        totalCal += bOpt.calories;
+                        totalPro += bOpt.protein;
+                        completedTitles.push(`${MEAL_META[2].title} — ${bOpt.label} (${bOpt.calories} kcal, ${bOpt.protein}g)`);
+                    } else {
+                        totalCal += MEAL_META[id].calories;
+                        totalPro += MEAL_META[id].protein;
+                        completedTitles.push(`${MEAL_META[id].title} (${MEAL_META[id].calories} kcal, ${MEAL_META[id].protein}g)`);
+                    }
+                }
+            });
+
+            const glasses = record.waterGlasses || 0;
+            const liters = (glasses * 0.3).toFixed(1);
+
+            return {
+                totalCal,
+                totalPro,
+                glasses,
+                liters,
+                completedCount: completedTitles.length,
+                completedTitles,
+                updatedAt: record.updatedAt || null
+            };
+        }
+
         // Render interactive 10 water glasses (10 x 300ml = 3.0 Liters)
-        function renderWaterGlasses() {
+        function renderWaterGlasses(currentGlasses) {
             const grid = document.getElementById('water-glasses-grid');
             grid.innerHTML = '';
 
-            for (let i = 1; i <= 10; i++) {
-                const isFilled = i <= waterGlasses;
+            for (let i = 1; i <= WATER_GOAL_GLASSES; i++) {
+                const isFilled = i <= currentGlasses;
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `water-glass rounded-xl py-2 px-1 flex flex-col items-center justify-center border text-xs font-bold transition ${
+                btn.className = `water-glass rounded-xl py-2 px-1 flex flex-col items-center justify-center border text-xs font-bold transition cursor-pointer ${
                     isFilled 
                     ? 'bg-sky-400 border-sky-500 text-white shadow-sm' 
                     : 'bg-white border-sky-200 text-sky-400 hover:bg-sky-50'
@@ -1006,47 +1498,229 @@
                     <span class="text-[10px] mt-1">${i}</span>
                 `;
                 btn.onclick = () => {
-                    if (waterGlasses === i) {
-                        waterGlasses = i - 1;
+                    ensureDayRecord(TODAY_KEY);
+                    if (dailyLogs[TODAY_KEY].waterGlasses === i) {
+                        dailyLogs[TODAY_KEY].waterGlasses = i - 1;
                     } else {
-                        waterGlasses = i;
-                        if (waterGlasses >= 9) {
+                        dailyLogs[TODAY_KEY].waterGlasses = i;
+                        if (i >= 9) {
                             showToast('দারুণ! আজকের পানির লক্ষ্যমাত্রা পূরণ হয়েছে! 💧✨');
                         } else {
-                            showToast(`খুব ভালো! ${waterGlasses} গ্লাস পানি পান সম্পন্ন 💙`);
+                            showToast(`খুব ভালো! ${i} গ্লাস পানি পান সম্পন্ন 💙`);
                         }
                     }
-                    localStorage.setItem(STORAGE_KEY_WATER, waterGlasses.toString());
-                    renderWaterGlasses();
-                    updateSummaryCounts();
+                    syncDayRecord(TODAY_KEY);
                 };
                 grid.appendChild(btn);
             }
         }
 
-        // Update header & section counters
-        function updateSummaryCounts() {
-            const mealCount = Object.keys(completedMeals).length;
-            const liters = (waterGlasses * 0.3).toFixed(1);
+        // Update all UI elements from state
+        function refreshUI() {
+            ensureDayRecord(TODAY_KEY);
+            const todayMealsMap = dailyLogs[TODAY_KEY].meals || {};
+            const activeBreakfastOpt = dailyLogs[TODAY_KEY].breakfastOption;
+            const todaySummary = getDaySummary(TODAY_KEY);
+            const yestSummary = getDaySummary(YESTERDAY_KEY);
 
-            document.getElementById('completed-meals-count').textContent = mealCount;
-            document.getElementById('water-liters-count').textContent = liters;
-            document.getElementById('glass-count-text').textContent = waterGlasses;
-            document.getElementById('water-liters-inline').textContent = liters;
-        }
+            // Date Labels
+            document.getElementById('today-date-label').textContent = formatBanglaDate(TODAY_KEY);
+            document.getElementById('yesterday-date-label').textContent = `তারিখ: ${formatBanglaDate(YESTERDAY_KEY)}`;
 
-        // Restore saved state on page load
-        function initSavedState() {
-            Object.keys(completedMeals).forEach(id => {
-                const card = document.getElementById(`meal-card-${id}`);
-                if (card) {
-                    card.classList.add('meal-completed');
-                    const cb = card.querySelector('.meal-check');
-                    if (cb) cb.checked = true;
+            // Sync Breakfast Option Cards & Badges
+            const displayOpt = (activeBreakfastOpt && BREAKFAST_OPTIONS[activeBreakfastOpt])
+                ? BREAKFAST_OPTIONS[activeBreakfastOpt]
+                : BREAKFAST_OPTIONS[1];
+            const calBadge2 = document.getElementById('meal-2-cal-badge');
+            const proBadge2 = document.getElementById('meal-2-pro-badge');
+            if (calBadge2) calBadge2.textContent = `🔥 ~${displayOpt.bnCal} kcal`;
+            if (proBadge2) proBadge2.textContent = `💪 ~${displayOpt.bnPro}g প্রোটিন`;
+
+            [1, 2, 3].forEach((optNum) => {
+                const optCard = document.getElementById(`breakfast-opt-${optNum}`);
+                const optRadio = document.getElementById(`breakfast-radio-${optNum}`);
+                const optBadge = document.getElementById(`breakfast-badge-${optNum}`);
+                const isSelected = todayMealsMap[2] && Number(activeBreakfastOpt) === optNum;
+
+                if (optCard && optRadio && optBadge) {
+                    if (isSelected) {
+                        optCard.classList.add('breakfast-opt-selected');
+                        optRadio.classList.remove('border-pookie-300', 'bg-white', 'text-transparent');
+                        optRadio.classList.add('border-pookie-500', 'bg-pookie-500', 'text-white');
+                        optBadge.classList.remove('hidden');
+                    } else {
+                        optCard.classList.remove('breakfast-opt-selected');
+                        optRadio.classList.add('border-pookie-300', 'bg-white', 'text-transparent');
+                        optRadio.classList.remove('border-pookie-500', 'bg-pookie-500', 'text-white');
+                        optBadge.classList.add('hidden');
+                    }
                 }
             });
-            renderWaterGlasses();
-            updateSummaryCounts();
+
+            // Sync Checkboxes & Card Highlights
+            for (let i = 1; i <= 7; i++) {
+                const card = document.getElementById(`meal-card-${i}`);
+                if (!card) continue;
+                const cb = card.querySelector('.meal-check');
+                if (todayMealsMap[i]) {
+                    card.classList.add('meal-completed');
+                    if (cb) cb.checked = true;
+                } else {
+                    card.classList.remove('meal-completed');
+                    if (cb) cb.checked = false;
+                }
+            }
+
+            // Hero Quick Pills
+            document.getElementById('completed-meals-count').textContent = todaySummary.completedCount;
+            document.getElementById('water-liters-count').textContent = todaySummary.liters;
+
+            // Top Progress Hub: Calories, Protein & Water Bars
+            document.getElementById('today-cal-val').textContent = todaySummary.totalCal;
+            const calPct = Math.min(100, Math.round((todaySummary.totalCal / CALORIE_GOAL) * 100));
+            document.getElementById('today-cal-bar').style.width = `${calPct}%`;
+
+            document.getElementById('today-pro-val').textContent = todaySummary.totalPro;
+            const proPct = Math.min(100, Math.round((todaySummary.totalPro / PROTEIN_GOAL) * 100));
+            document.getElementById('today-pro-bar').style.width = `${proPct}%`;
+
+            document.getElementById('glass-count-text').textContent = todaySummary.glasses;
+            document.getElementById('water-liters-inline').textContent = todaySummary.liters;
+            const waterPct = Math.min(100, Math.round((todaySummary.glasses / WATER_GOAL_GLASSES) * 100));
+            document.getElementById('today-water-bar').style.width = `${waterPct}%`;
+
+            renderWaterGlasses(todaySummary.glasses);
+
+            // Yesterday's Activity Section
+            document.getElementById('yest-cal-val').textContent = `${yestSummary.totalCal} kcal`;
+            document.getElementById('yest-pro-val').textContent = `${yestSummary.totalPro} g`;
+            document.getElementById('yest-water-val').textContent = `${yestSummary.glasses} গ্লাস (${yestSummary.liters} লি.)`;
+
+            const yestListEl = document.getElementById('yesterday-meals-list');
+            yestListEl.innerHTML = '';
+            if (yestSummary.completedTitles.length === 0) {
+                yestListEl.innerHTML = `<span class="text-xs sm:text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">গতকালের কোনো রেকর্ড এখনো জমা হয়নি</span>`;
+            } else {
+                yestSummary.completedTitles.forEach((title) => {
+                    const chip = document.createElement('span');
+                    chip.className = 'text-xs sm:text-sm font-semibold bg-purple-100/80 text-purple-800 px-3 py-1 rounded-full border border-purple-200';
+                    chip.textContent = `✓ ${title}`;
+                    yestListEl.appendChild(chip);
+                });
+            }
+
+            // Update Admin Dashboard if open
+            updateAdminDashboardView(todaySummary, yestSummary);
+        }
+
+        // Admin Modal Functions
+        function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (isAdminAuthenticated) {
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                refreshUI();
+            } else {
+                document.getElementById('admin-login-view').classList.remove('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+                document.getElementById('admin-login-error').classList.add('hidden');
+                document.getElementById('admin-password-input').value = '';
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitAdminLogin() {
+            const input = document.getElementById('admin-password-input').value.trim();
+            if (input === ADMIN_PASS) {
+                isAdminAuthenticated = true;
+                document.getElementById('admin-login-error').classList.add('hidden');
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                refreshUI();
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            closeAdminModal();
+        }
+
+        function updateAdminDashboardView(todaySummary, yestSummary) {
+            if (!isAdminAuthenticated) return;
+
+            document.getElementById('dash-today-date').textContent = formatBanglaDate(TODAY_KEY);
+            document.getElementById('dash-today-cal').textContent = todaySummary.totalCal;
+            document.getElementById('dash-today-pro').textContent = todaySummary.totalPro;
+            document.getElementById('dash-today-water').textContent = todaySummary.glasses;
+
+            const dashTodayUl = document.getElementById('dash-today-meals');
+            dashTodayUl.innerHTML = todaySummary.completedTitles.length
+                ? todaySummary.completedTitles.map(t => `<li>${t}</li>`).join('')
+                : '<li>এখনো কোনো বেলা টিক দেওয়া হয়নি</li>';
+
+            document.getElementById('dash-yest-date').textContent = formatBanglaDate(YESTERDAY_KEY);
+            document.getElementById('dash-yest-cal').textContent = yestSummary.totalCal;
+            document.getElementById('dash-yest-pro').textContent = yestSummary.totalPro;
+            document.getElementById('dash-yest-water').textContent = yestSummary.glasses;
+
+            const dashYestUl = document.getElementById('dash-yest-meals');
+            dashYestUl.innerHTML = yestSummary.completedTitles.length
+                ? yestSummary.completedTitles.map(t => `<li>${t}</li>`).join('')
+                : '<li>গতকালের কোনো রেকর্ড পাওয়া যায়নি</li>';
+
+            if (todaySummary.updatedAt) {
+                const timeStr = new Date(todaySummary.updatedAt).toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+                document.getElementById('dash-last-updated').textContent = `সর্বশেষ আপডেট: ${timeStr}`;
+            }
+        }
+
+        // Update Connection Badge
+        function setSyncPillState(connected) {
+            isFirebaseConnected = connected;
+            const pill = document.getElementById('sync-status-pill');
+            const dot = document.getElementById('sync-dot');
+            const text = document.getElementById('sync-status-text');
+
+            if (connected) {
+                pill.className = 'inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3.5 py-1.5 rounded-full shadow-sm text-xs font-bold';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                text.textContent = 'Cloud Synced';
+            } else {
+                pill.className = 'inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 px-3.5 py-1.5 rounded-full shadow-sm text-xs font-bold';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+                text.textContent = 'Local Mode';
+            }
+        }
+
+        // Setup Firebase Realtime Sync
+        function setupFirebaseSync() {
+            if (!db) {
+                setSyncPillState(false);
+                return;
+            }
+
+            db.ref('.info/connected').on('value', (snap) => {
+                setSyncPillState(snap.val() === true);
+            });
+
+            db.ref('prithilaDailyLogs').on('value', (snapshot) => {
+                const cloudData = snapshot.val();
+                if (cloudData) {
+                    dailyLogs = { ...dailyLogs, ...cloudData };
+                    saveLocalLogs();
+                    refreshUI();
+                }
+            });
         }
 
         // Create subtle floating hearts in background
@@ -1066,7 +1740,9 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            initSavedState();
+            loadLocalLogs();
+            refreshUI();
+            setupFirebaseSync();
             createFloatingHearts();
         });
     </script>
