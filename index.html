@@ -275,7 +275,7 @@
             </div>
         </header>
 
-        <!-- LIVE DAILY TRACKER & WATER BAR (Placed cleanly right below Hero) -->
+        <!-- LIVE DAILY TRACKER & WATER BAR -->
         <section class="pookie-card rounded-3xl p-5 sm:p-7 mb-10">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <h2 class="text-lg sm:text-xl font-bold text-[#3d2633] flex items-center gap-2">
@@ -290,7 +290,6 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <!-- Left Column: Calorie & Protein Bars -->
                 <div class="space-y-4 bg-white/90 border border-pookie-100 rounded-2xl p-4">
-                    <!-- Calorie Progress -->
                     <div>
                         <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
                             <span class="text-amber-700">🔥 দৈনিক ক্যালরি লক্ষ্যমাত্রা</span>
@@ -301,7 +300,6 @@
                         </div>
                     </div>
 
-                    <!-- Protein Progress -->
                     <div>
                         <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
                             <span class="text-purple-700">💪 দৈনিক প্রোটিন লক্ষ্যমাত্রা</span>
@@ -325,7 +323,6 @@
                         </div>
                     </div>
 
-                    <!-- 10 Interactive Water Glasses -->
                     <div id="water-glasses-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
                         <!-- Rendered by JS -->
                     </div>
@@ -333,22 +330,23 @@
             </div>
         </section>
 
-        <!-- SECTION 1: দৈনন্দিন খাবারে প্রোটিন ও পুষ্টির আনুমানিক হিসাব -->
+        <!-- SECTION 1: দৈনন্দিন খাবারে প্রোটিন ও পুষ্টির আনুমানিক হিসাব (ক্যালরি ও প্রোটিনসহ) -->
         <section class="mb-12">
             <div class="text-center max-w-2xl mx-auto mb-6">
                 <span class="inline-block bg-pookie-lavender text-purple-600 text-xs font-bold px-3.5 py-1 rounded-full mb-2">
-                    🍓 প্রোটিন গাইড নোটস
+                    🍓 প্রোটিন ও ক্যালরি গাইড নোটস
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-bold text-[#3d2633]">
                     দৈনন্দিন খাবারে প্রোটিন ও পুষ্টির আনুমানিক হিসাব
                 </h2>
                 <p class="text-sm sm:text-base text-[#664b59] mt-2.5 leading-relaxed bg-white/80 border border-pookie-200 rounded-2xl p-4 shadow-sm">
-                    প্রতি বেলার খাবারে প্রোটিন রাখলে রক্তে শর্করা ও ইনসুলিনের ওঠানামা নিয়ন্ত্রণে রাখতে সাহায্য করে এবং দীর্ঘক্ষণ পেট ভরা থাকে। নিচে সাধারণ গৃহস্থালি খাবারের আনুমানিক প্রোটিনের পরিমাণ দেওয়া হলো:
+                    প্রতি বেলার খাবারে প্রোটিন রাখলে রক্তে শর্করা ও ইনসুলিনের ওঠানামা নিয়ন্ত্রণে রাখতে সাহায্য করে এবং দীর্ঘক্ষণ পেট ভরা থাকে। নিচে সাধারণ গৃহস্থালি খাবারের আনুমানিক ক্যালরি ও প্রোটিনের পরিমাণ দেওয়া হলো:
                 </p>
             </div>
 
-            <!-- 9 Protein Food Cards Grid -->
+            <!-- 9 Protein & Calorie Food Cards Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Card 1 -->
                 <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
                     <div class="flex items-start gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl flex-shrink-0">🥚</div>
@@ -357,12 +355,13 @@
                             <p class="text-xs sm:text-sm text-[#664b59] mt-1">(সেদ্ধ বা কম তেলে পোচ/অমলেট)</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
-                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
-                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">প্রায় ৬ গ্রাম প্রোটিন</span>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-full">🔥 ~৭৫–৮৫ kcal</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs px-3 py-1 rounded-full">💪 প্রায় ৬ গ্রাম প্রোটিন</span>
                     </div>
                 </div>
 
+                <!-- Card 2 -->
                 <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
                     <div class="flex items-start gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-2xl flex-shrink-0">🍲</div>
@@ -371,12 +370,13 @@
                             <p class="text-xs sm:text-sm text-[#664b59] mt-1">(মসুর, মুগ বা ছোলার ডাল — রান্না করা প্রায় ১ কাপ/১৫০–২০০ গ্রাম)</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
-                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
-                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">প্রায় ৭–৯ গ্রাম প্রোটিন</span>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-full">🔥 ~১৮০–২২০ kcal</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs px-3 py-1 rounded-full">💪 প্রায় ৭–৯ গ্রাম প্রোটিন</span>
                     </div>
                 </div>
 
+                <!-- Card 3 -->
                 <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
                     <div class="flex items-start gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-yellow-50 border border-yellow-200 flex items-center justify-center text-2xl flex-shrink-0">🫘</div>
@@ -385,12 +385,13 @@
                             <p class="text-xs sm:text-sm text-[#664b59] mt-1">উদ্ভিজ্জ প্রোটিন ও ফাইবারের চমৎকার উৎস</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
-                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
-                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">প্রায় ১৩–১৫ গ্রাম প্রোটিন</span>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-full">🔥 ~২১০–২৪০ kcal</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs px-3 py-1 rounded-full">💪 প্রায় ১৩–১৫ গ্রাম প্রোটিন</span>
                     </div>
                 </div>
 
+                <!-- Card 4 -->
                 <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
                     <div class="flex items-start gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl flex-shrink-0">🐟</div>
@@ -399,12 +400,13 @@
                             <p class="text-xs sm:text-sm text-[#664b59] mt-1">(রুই, কাতলা, তেলাপিয়া বা পাবদা — রান্না করা প্রায় ৮০–১০০ গ্রাম)</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
-                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
-                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">প্রায় ১৮–২২ গ্রাম প্রোটিন</span>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-full">🔥 ~১৫০–১৯০ kcal</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs px-3 py-1 rounded-full">💪 প্রায় ১৮–২২ গ্রাম প্রোটিন</span>
                     </div>
                 </div>
 
+                <!-- Card 5 -->
                 <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
                     <div class="flex items-start gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl flex-shrink-0">🍗</div>
@@ -413,12 +415,13 @@
                             <p class="text-xs sm:text-sm text-[#664b59] mt-1">(চামড়া ছাড়া, বুকের অংশ হলে বেশি — প্রায় ৮০–১০০ গ্রাম)</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
-                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
-                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">প্রায় ২২–২৬ গ্রাম প্রোটিন</span>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-full">🔥 ~১৬০–২০০ kcal</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs px-3 py-1 rounded-full">💪 প্রায় ২২–২৬ গ্রাম প্রোটিন</span>
                     </div>
                 </div>
 
+                <!-- Card 6 -->
                 <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
                     <div class="flex items-start gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center text-2xl flex-shrink-0">🥣</div>
@@ -427,12 +430,13 @@
                             <p class="text-xs sm:text-sm text-[#664b59] mt-1">(চিনি ছাড়া, প্রায় ২০০ গ্রাম)</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
-                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
-                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">প্রায় ৭–৮ গ্রাম প্রোটিন</span>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-full">🔥 ~১১০–১৩০ kcal</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs px-3 py-1 rounded-full">💪 প্রায় ৭–৮ গ্রাম প্রোটিন</span>
                     </div>
                 </div>
 
+                <!-- Card 7 -->
                 <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
                     <div class="flex items-start gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl flex-shrink-0">🫓</div>
@@ -441,12 +445,13 @@
                             <p class="text-xs sm:text-sm text-[#664b59] mt-1">(পাশাপাশি আঁশ বা ফাইবার দেয়)</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
-                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
-                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">প্রায় ৬–৭ গ্রাম প্রোটিন</span>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-full">🔥 ~১৬০–১৮০ kcal</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs px-3 py-1 rounded-full">💪 প্রায় ৬–৭ গ্রাম প্রোটিন</span>
                     </div>
                 </div>
 
+                <!-- Card 8 -->
                 <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
                     <div class="flex items-start gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center text-2xl flex-shrink-0">🍚</div>
@@ -455,12 +460,13 @@
                             <p class="text-xs sm:text-sm text-[#664b59] mt-1">পরিমিত শর্করা ও প্রয়োজনীয় পুষ্টি</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
-                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
-                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">প্রায় ৪–৫ গ্রাম প্রোটিন</span>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-full">🔥 ~২০০–২২০ kcal</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs px-3 py-1 rounded-full">💪 প্রায় ৪–৫ গ্রাম প্রোটিন</span>
                     </div>
                 </div>
 
+                <!-- Card 9 -->
                 <div class="pookie-card rounded-2xl p-5 flex flex-col justify-between">
                     <div class="flex items-start gap-3.5">
                         <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl flex-shrink-0">🥜</div>
@@ -469,9 +475,9 @@
                             <p class="text-xs sm:text-sm text-[#664b59] mt-1">(কাঠবাদাম, চিনাবাদাম, চিয়া সিড বা তিসির বীজ — প্রায় ২০–৩০ গ্রাম)</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between">
-                        <span class="text-xs text-gray-500 font-medium">আনুমানিক প্রোটিন</span>
-                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">প্রায় ৪–৬ গ্রাম প্রোটিন</span>
+                    <div class="mt-4 pt-3 border-t border-pookie-100 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-full">🔥 ~১৫০–১৮০ kcal</span>
+                        <span class="bg-pookie-100 text-pookie-500 font-bold text-xs px-3 py-1 rounded-full">💪 প্রায় ৪–৬ গ্রাম প্রোটিন</span>
                     </div>
                 </div>
             </div>
@@ -1185,7 +1191,6 @@
             }, 2600);
         }
 
-        // Select Breakfast Option (1, 2, or 3)
         function selectBreakfastOption(optNum) {
             ensureDay(TODAY_KEY);
             allLogs[TODAY_KEY].breakfastOption = optNum;
@@ -1194,7 +1199,6 @@
             showToast(`সকালের নাশতায় "${BREAKFAST_OPTIONS[optNum].label}" সিলেক্ট হয়েছে! 💖`);
         }
 
-        // Toggle any of the 7 Meals
         function toggleMeal(mealId) {
             ensureDay(TODAY_KEY);
             const current = !!allLogs[TODAY_KEY].completedMeals[mealId];
@@ -1213,7 +1217,6 @@
             syncTodayData();
         }
 
-        // Toggle Water Glass (1 to 10)
         function clickWaterGlass(glassNum) {
             ensureDay(TODAY_KEY);
             if (allLogs[TODAY_KEY].waterGlasses === glassNum) {
@@ -1229,7 +1232,6 @@
             syncTodayData();
         }
 
-        // Reset Today's Routine
         function resetMeals() {
             allLogs[TODAY_KEY] = {
                 completedMeals: {},
@@ -1241,7 +1243,6 @@
             showToast("নতুন দিনের জন্য সব রিসেট করা হয়েছে! শুভ সকাল পৃথিলা 🌸");
         }
 
-        // Calculate Metrics for any Date
         function getDaySummary(dateKey) {
             const entry = allLogs[dateKey] || { completedMeals: {}, breakfastOption: null, waterGlasses: 0 };
             const meals = entry.completedMeals || {};
@@ -1276,7 +1277,6 @@
             };
         }
 
-        // Render All UI Elements
         function updateUI() {
             document.getElementById("today-date-label").textContent = formatBanglaDate(TODAY_KEY);
             ensureDay(TODAY_KEY);
@@ -1284,7 +1284,6 @@
             const todayData = allLogs[TODAY_KEY];
             const todaySummary = getDaySummary(TODAY_KEY);
 
-            // Update Breakfast Options UI
             const selectedOpt = todayData.breakfastOption;
             const badgeHeader = document.getElementById("meal-2-macro-badge");
             if (selectedOpt && BREAKFAST_OPTIONS[selectedOpt]) {
@@ -1309,7 +1308,6 @@
                 }
             }
 
-            // Update 7 Meal Cards & Checkboxes
             for (let id = 1; id <= 7; id++) {
                 const card = document.getElementById(`meal-card-${id}`);
                 const btn = document.getElementById(`meal-btn-${id}`);
@@ -1325,14 +1323,12 @@
                 }
             }
 
-            // Update Hero Pills
             const liters = (todaySummary.water * 0.3).toFixed(1);
             document.getElementById("completed-meals-count").textContent = todaySummary.count;
             document.getElementById("hero-calorie-count").textContent = todaySummary.calories;
             document.getElementById("hero-protein-count").textContent = todaySummary.protein;
             document.getElementById("water-liters-count").textContent = liters;
 
-            // Update Live Progress Bars
             const calPct = Math.min(100, Math.round((todaySummary.calories / CALORIE_GOAL) * 100));
             document.getElementById("bar-cal-text").textContent = todaySummary.calories;
             document.getElementById("bar-cal-pct").textContent = calPct;
@@ -1348,7 +1344,6 @@
             document.getElementById("water-liters-inline").textContent = liters;
             document.getElementById("bar-water-fill").style.width = `${waterPct}%`;
 
-            // Render 10 Water Glasses
             const grid = document.getElementById("water-glasses-grid");
             grid.innerHTML = "";
             for (let i = 1; i <= WATER_GOAL; i++) {
@@ -1365,7 +1360,6 @@
                 grid.appendChild(btn);
             }
 
-            // Render Yesterday's Recap
             document.getElementById("yesterday-date-label").textContent = formatBanglaDate(YESTERDAY_KEY);
             const yestSummary = getDaySummary(YESTERDAY_KEY);
             document.getElementById("yest-cal").textContent = `${yestSummary.calories} kcal`;
@@ -1381,13 +1375,11 @@
                 ).join("");
             }
 
-            // Update Admin Dashboard if Open
             if (isAdminAuthenticated) {
                 renderDashboardData();
             }
         }
 
-        // Dashboard Modal Functions
         function openDashboardModal() {
             const modal = document.getElementById("dashboard-modal");
             modal.classList.remove("hidden");
@@ -1457,7 +1449,6 @@
             }
         }
 
-        // Floating Hearts Decoration
         function createFloatingHearts() {
             const container = document.getElementById("hearts-container");
             const emojis = ["💕", "🌸", "✨", "🌷", "💖", "🎀"];
@@ -1472,7 +1463,6 @@
             }
         }
 
-        // Initialize App & Firebase Sync
         function initApp() {
             loadFromLocal();
             updateUI();
