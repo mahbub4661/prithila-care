@@ -1,0 +1,32 @@
+{
+  "background_color": "#fff5f7",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Prithila Care",
+  "short_name": "Prithila Care",
+  "id": "prithilacare",
+  "orientation": "any",
+  "scope": "./",
+  "start_url": "./",
+  "theme_color": "#ff5c93",
+  "description": "Prithila's daily meal, protein, calorie & water routine",
+  "categories": [
+    "food",
+    "health",
+    "fitness"
+  ],
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
